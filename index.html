@@ -3,9 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sujeet Kumar | AI Portfolio</title>
+    <title>Sujeet Kumar | AI &amp; Data Engineering Portfolio</title>
+
+    <!-- SEO -->
+    <meta name="description" content="Sujeet Kumar — Master of Computer Science student in New Delhi specializing in Machine Learning, Data Engineering, EDA, and Cybersecurity. Explore projects, experience, and skills.">
+    <meta name="author" content="Sujeet Kumar">
+    <meta name="keywords" content="Sujeet Kumar, AI Engineer, Data Scientist, Machine Learning, Database Engineer, Python, SQL, Portfolio, New Delhi">
+    <meta name="theme-color" content="#131313">
+    <link rel="canonical" href="https://sujeet-kumar-portfolio.vercel.app/">
+
+    <!-- Open Graph / social sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Sujeet Kumar | AI &amp; Data Engineering Portfolio">
+    <meta property="og:description" content="Architecting Intelligence — ML, Data Engineering, and Cybersecurity projects by Sujeet Kumar.">
+    <meta property="og:url" content="https://sujeet-kumar-portfolio.vercel.app/">
+    <meta property="og:image" content="https://sujeet-kumar-portfolio.vercel.app/profile.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Sujeet Kumar | AI &amp; Data Engineering Portfolio">
+    <meta name="twitter:description" content="Architecting Intelligence — ML, Data Engineering, and Cybersecurity projects by Sujeet Kumar.">
+    <meta name="twitter:image" content="https://sujeet-kumar-portfolio.vercel.app/profile.png">
+
+    <!-- Inline favicon (avoids a 404 round-trip for /favicon.ico) -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23131313'/%3E%3Ctext x='50' y='70' font-size='62' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%2300daf3'%3ES%3C/text%3E%3C/svg%3E">
+
+    <!-- Fonts: preconnect shortens the handshake to Google's font hosts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -19,7 +44,7 @@
     <header class="navbar">
         <div class="nav-content">
             <div class="logo font-headline">Sujeet Kumar</div>
-            <nav class="nav-links font-headline">
+            <nav class="nav-links font-headline" id="primary-nav">
                 <a href="#home" class="active">Home</a>
                 <a href="#experience">Experience</a>
                 <a href="#projects">Projects</a>
@@ -29,7 +54,7 @@
             <div class="nav-actions">
                 <span class="material-symbols-outlined text-primary cursor-pointer terminal-icon hover-scale">terminal</span>
                 <a href="https://drive.google.com/file/d/1J33merIqm8ABoMrYaaHNbOHnY0uM4cH1/view?usp=sharing" target="_blank" class="btn primary-btn font-headline" style="text-decoration:none; display:inline-block;">Resume</a>
-                <div class="menu-btn"><span class="hamburger"></span></div>
+                <div class="menu-btn" role="button" tabindex="0" aria-label="Toggle navigation menu" aria-controls="primary-nav" aria-expanded="false"><span class="hamburger"></span></div>
             </div>
         </div>
     </header>
@@ -40,7 +65,10 @@
             <div class="hero-content reveal">
                 <div class="profile-container tilt-card hover-scale-105 transition-transform duration-500">
                     <div class="profile-glow"></div>
-                    <img src="profile.png" alt="Sujeet Kumar" class="profile-img">
+                    <picture>
+                        <source srcset="profile.webp" type="image/webp">
+                        <img src="profile.png" alt="Sujeet Kumar" class="profile-img" width="400" height="600" fetchpriority="high" decoding="async">
+                    </picture>
                 </div>
                 <div class="badge font-inter glass-card hover-glow">
                     <span class="material-symbols-outlined">robot_2</span>
@@ -203,7 +231,7 @@
                 <div class="bento-grid">
                     <!-- Project 1 -->
                     <div class="bento-item bento-large glass-card rounded-xl overflow-hidden group reveal tilt-card">
-                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Laptop Predictor" class="bento-img">
+                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Laptop Price Predictor project" class="bento-img" loading="lazy" decoding="async" width="1200" height="800">
                         <div class="bento-overlay">
                             <div class="bento-content">
                                 <span class="bento-category text-primary">Machine Learning</span>
@@ -225,7 +253,7 @@
                     
                     <!-- Project 2 -->
                     <div class="bento-item bento-small glass-card rounded-xl overflow-hidden group reveal delay-1 tilt-card">
-                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="CreatorCalc" class="bento-img">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="CreatorCalc project" class="bento-img" loading="lazy" decoding="async" width="800" height="600">
                         <div class="bento-overlay">
                             <div class="bento-content">
                                 <span class="bento-category text-primary">Web Tool</span>
@@ -242,7 +270,7 @@
                     
                     <!-- Project 3 -->
                     <div class="bento-item bento-medium glass-card rounded-xl overflow-hidden group reveal delay-2 tilt-card">
-                        <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Elite Influencer" class="bento-img">
+                        <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Elite Influencer project" class="bento-img" loading="lazy" decoding="async" width="800" height="600">
                         <div class="bento-overlay">
                             <div class="bento-content">
                                 <h3 class="headline-md font-headline text-white">Elite Influencer</h3>
@@ -262,7 +290,7 @@
                     
                     <!-- Project 4 -->
                     <div class="bento-item bento-medium glass-card rounded-xl overflow-hidden group reveal delay-3 tilt-card">
-                        <img src="https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Customer Trends" class="bento-img">
+                        <img src="https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Customer Trends analysis project" class="bento-img" loading="lazy" decoding="async" width="800" height="600">
                         <div class="bento-overlay">
                             <div class="bento-content">
                                 <h3 class="headline-md font-headline text-white">Customer Trends</h3>

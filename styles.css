@@ -637,11 +637,48 @@ body {
     .menu-btn {
         display: block;
         width: 24px; height: 2px; background: #fff; position: relative;
+        transition: background 0.2s ease;
     }
     .menu-btn::before, .menu-btn::after {
         content: ''; position: absolute; width: 24px; height: 2px; background: #fff;
+        transition: transform 0.3s ease, top 0.3s ease;
     }
     .menu-btn::before { top: -6px; } .menu-btn::after { top: 6px; }
+
+    /* --- Mobile menu open state --- */
+    .menu-open .menu-btn { background: transparent; }
+    .menu-open .menu-btn::before { top: 0; transform: rotate(45deg); }
+    .menu-open .menu-btn::after { top: 0; transform: rotate(-45deg); }
+
+    .menu-open .nav-links {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        padding: 0.5rem 0;
+        background: rgba(10, 10, 10, 0.95);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--white-10);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+        z-index: 49;
+        animation: menuSlideDown 0.25s ease-out;
+    }
+    .menu-open .nav-links a {
+        padding: 1rem 2rem;
+        font-size: 1.05rem;
+        border-bottom: none;
+    }
+    @keyframes menuSlideDown {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Lock background scroll while the menu is open */
+    body.menu-open { overflow: hidden; }
     
     .md-grid-2, .md-grid-3, .md-grid-4 { grid-template-columns: 1fr; }
     

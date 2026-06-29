@@ -5,22 +5,28 @@ document.addEventListener('DOMContentLoaded', () => {
     const cursorOutline = document.querySelector('.cursor-outline');
 
     if (window.matchMedia('(pointer: fine)').matches) {
+        let mouseX = 0, mouseY = 0, outlineX = 0, outlineY = 0;
+
         window.addEventListener('mousemove', (e) => {
-            const posX = e.clientX;
-            const posY = e.clientY;
-
+            mouseX = e.clientX;
+            mouseY = e.clientY;
             if (cursorDot) {
-                cursorDot.style.left = `${posX}px`;
-                cursorDot.style.top = `${posY}px`;
+                cursorDot.style.left = `${mouseX}px`;
+                cursorDot.style.top = `${mouseY}px`;
             }
+        }, { passive: true });
 
+        // Single rAF loop trails the outline toward the cursor (cheap + smooth),
+        // instead of spawning a new Web Animation on every mousemove.
+        (function animateCursor() {
+            outlineX += (mouseX - outlineX) * 0.2;
+            outlineY += (mouseY - outlineY) * 0.2;
             if (cursorOutline) {
-                cursorOutline.animate({
-                    left: `${posX}px`,
-                    top: `${posY}px`
-                }, { duration: 200, fill: "forwards" });
+                cursorOutline.style.left = `${outlineX}px`;
+                cursorOutline.style.top = `${outlineY}px`;
             }
-        });
+            requestAnimationFrame(animateCursor);
+        })();
 
         const interactables = document.querySelectorAll('a, button, .tilt-card, .hover-scale');
         interactables.forEach(el => {
@@ -66,13 +72,49 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Navbar Scroll ---
     const navbar = document.querySelector('.navbar');
+    let navScrolled = false;
     window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
+        const shouldScroll = window.scrollY > 50;
+        if (shouldScroll !== navScrolled) {
+            navScrolled = shouldScroll;
+            navbar.classList.toggle('scrolled', shouldScroll);
         }
-    });
+    }, { passive: true });
+
+    // --- Mobile Menu Toggle ---
+    const menuBtn = document.querySelector('.menu-btn');
+    const navLinks = document.querySelector('.nav-links');
+
+    function setMenu(open) {
+        document.body.classList.toggle('menu-open', open);
+        if (menuBtn) menuBtn.setAttribute('aria-expanded', String(open));
+    }
+
+    if (menuBtn) {
+        menuBtn.addEventListener('click', () => {
+            setMenu(!document.body.classList.contains('menu-open'));
+        });
+
+        // Keyboard support (it's a div acting as a button)
+        menuBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setMenu(!document.body.classList.contains('menu-open'));
+            }
+        });
+
+        // Close after tapping a nav link
+        if (navLinks) {
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => setMenu(false));
+            });
+        }
+
+        // Close if the viewport grows back to desktop width
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) setMenu(false);
+        });
+    }
 
     // --- Scroll Animations (Reveal & Progress Bars & Timeline) ---
     const revealElements = document.querySelectorAll('.reveal');
@@ -145,10 +187,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Background Particle Canvas (Neural Network) ---
     const canvas = document.getElementById('bg-canvas');
-    if (canvas) {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (canvas && !prefersReducedMotion) {
         const ctx = canvas.getContext('2d');
         let width, height;
         let particles = [];
+        let animationId = null;
 
         function resizeCanvas() {
             width = window.innerWidth;
@@ -157,7 +201,15 @@ document.addEventListener('DOMContentLoaded', () => {
             canvas.height = height;
         }
 
-        window.addEventListener('resize', resizeCanvas);
+        // Debounce resize so rapid events (mobile URL bar, window drag) don't thrash reinit
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                resizeCanvas();
+                initParticles();
+            }, 200);
+        });
         resizeCanvas();
 
         class Particle {
@@ -185,7 +237,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         function initParticles() {
             particles = [];
-            const numberOfParticles = Math.floor((width * height) / 12000);
+            // Cap the count so large displays don't pay a runaway O(n^2) connection cost
+            const numberOfParticles = Math.min(120, Math.floor((width * height) / 14000));
             for (let i = 0; i < numberOfParticles; i++) {
                 particles.push(new Particle());
             }
@@ -198,7 +251,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 particles[i].update();
                 particles[i].draw();
 
-                for (let j = i; j < particles.length; j++) {
+                // Start at i + 1: a particle never needs to test against itself or earlier pairs
+                for (let j = i + 1; j < particles.length; j++) {
                     const dx = particles[i].x - particles[j].x;
                     const dy = particles[i].y - particles[j].y;
                     const distance = Math.sqrt(dx * dx + dy * dy);
@@ -213,92 +267,37 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 }
             }
-            requestAnimationFrame(animateParticles);
+            animationId = requestAnimationFrame(animateParticles);
         }
 
+        function startAnimation() {
+            if (animationId === null) animationId = requestAnimationFrame(animateParticles);
+        }
+        function stopAnimation() {
+            if (animationId !== null) {
+                cancelAnimationFrame(animationId);
+                animationId = null;
+            }
+        }
+
+        // Pause the loop when the tab is hidden to save CPU and battery
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) stopAnimation();
+            else startAnimation();
+        });
+
         initParticles();
-        animateParticles();
+        startAnimation();
     }
 
     // =============================================
-    //  AI CHATBOT (Gemini API)
+    //  AI CHATBOT
+    //  Requests go to the /api/chat serverless proxy, which holds the Gemini
+    //  API key and system prompt server-side. No secret is exposed to the
+    //  browser. If the proxy is unreachable (e.g. local static preview) or the
+    //  quota is exhausted, we fall back to the offline knowledge base below.
     // =============================================
-    const GEMINI_API_KEY = 'YOUR_GEMINI_API_KEY'; // <-- Replace with your key
-    const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`;
-
-    const SUJEET_RESUME_CONTEXT = `You are Sujeet Kumar's personal AI assistant on his portfolio website. You answer questions about Sujeet ONLY based on the information below. Be conversational, professional, concise, and friendly. Use bullet points or short paragraphs. If someone asks something unrelated to Sujeet, politely redirect them. If you don't know something specific, say so honestly rather than inventing details. Use emojis sparingly to keep it engaging.
-
-=== SUJEET KUMAR's RESUME ===
-
-CONTACT:
-- Phone: +91 7004072847
-- Email: sujeetk.work@gmail.com
-- Location: New Delhi, Delhi, India
-
-PROFESSIONAL SUMMARY:
-A Master of Computer Science candidate with hands-on experience in predictive modeling, data analytics, algorithm design and marketing. Proven ability to develop and deploy machine learning solutions using Python, SQL, and Scikit-Learn. Skilled in deriving actionable business insights from large datasets and end-to-end exploratory data analysis. Combines technical proficiency with team leadership and cybersecurity experience.
-
-EDUCATION:
-1. Master of Computer Science (Expected 2026) - Department of Computer Science, University of Delhi
-   Coursework: Machine Learning, Deep Learning, Artificial Intelligence, Cloud Computing.
-2. BSc Physical Science with Computer Science (2021-2024) - Acharya Narendra Dev College, University of Delhi
-   Coursework: Data Structures and Algorithms, DBMS, Operating Systems, Computer Networks.
-
-SKILLS:
-- Languages & Core: Python, SQL, C++, JavaScript, HTML/CSS
-- Data Science & ML: Scikit-Learn, Predictive Modeling, Data Cleaning, EDA, Power BI, Tableau
-- Techniques: Regression, Classification, Decision Trees, Data Visualization, Algorithm Design
-- Soft Skills: Problem Solving, Cross-functional Collaboration, Strategic Thinking, Project Management
-
-EXPERIENCE:
-1. Database Engineer Intern at Teleforce (April 2026 - Present, Gurgaon)
-   - Administered, scaled, and maintained high throughput relational (PostgreSQL) and columnar (ClickHouse) databases housing 50+ millions of data points.
-   - Conducted advanced data querying and analytics to surface key operational insights, directly impacting product improvement strategies.
-   - Partnered with product engineers to build robust database models that powered a variety of cutting edge AI related solutions and products.
-
-2. Data Science Intern at Unified Mentor (June 2025 - July 2025, Remote)
-   - Executed end-to-end EDA and data cleaning on large datasets to improve model accuracy and data quality.
-   - Developed and validated machine learning models, applying statistical concepts to real-world data problems.
-   - Derived insights from structured data to support data-driven decision-making processes.
-
-3. Cybersecurity Intern at Center of Development of Advanced Computing / CDAC (May 2025 - July 2025, Noida, UP)
-   - Gained hands-on experience in securing digital assets, aligning with risk and fraud prevention methodologies.
-   - Analyzed potential security vulnerabilities, enhancing understanding of risk mitigation strategies relevant to financial data protection.
-
-4. Team Leader at Viral Fission (May 2023 - May 2026, Mumbai, Maharashtra)
-   - Led a community team, structuring business findings and driving engagement strategies.
-   - Demonstrated leadership and communication skills.
-
-PROJECTS:
-1. Customer Trends & Spending Analysis (Python, SQL, Power BI)
-   - Executed end-to-end analysis of transactional data to uncover spending patterns, customer segments, and product preferences.
-   - Leveraged SQL for data extraction and Power BI for visualization, presenting structured business findings.
-
-2. Laptop Price Predictor (Machine Learning, Python, Streamlit)
-   - Developed a predictive model to estimate market prices based on technical specifications using Scikit-Learn.
-   - Deployed as a live web application using Streamlit.
-
-3. CreatorCalc – Algorithmic Pricing Dashboard (JavaScript, Algorithms)
-   - Designed a custom weighted algorithm to calculate fair market rates for content creators.
-   - Built a responsive dashboard with real-time lead capture using PostgreSQL.
-
-4. Elite Influencer – Marketing Marketplace (Full Stack)
-   - Developed a marketplace platform connecting influencers with brands, facilitating optimized marketing campaigns.
-
-CERTIFICATIONS:
-- Data Analytics Course – PW Skills & Microsoft
-- Introduction to Career Skills in Data Analytics – LinkedIn
-- Data Analytics Job Simulation – Deloitte Australia
-- Prompt Design in Vertex AI Skill Badge – Google
-
-LEADERSHIP & INVOLVEMENT:
-- Team Leader for Youth Community Platform Viral Fission
-- Campus Ambassador for Realme India and 91 Mobiles
-- Elite Community Member 91 Mobiles
-
-=== END OF RESUME ===
-
-Remember: Only answer based on the above information. Be helpful and represent Sujeet professionally.`;
+    const CHAT_API_URL = '/api/chat';
 
     let conversationHistory = [];
 
@@ -470,32 +469,20 @@ Remember: Only answer based on the above information. Be helpful and represent S
     }
 
     async function callGeminiAPI(userMessage) {
-        if (GEMINI_API_KEY === 'YOUR_GEMINI_API_KEY') {
-            // No API key — use offline mode
-            return getOfflineResponse(userMessage);
-        }
-
         try {
-            const requestBody = {
-                system_instruction: {
-                    parts: [{ text: SUJEET_RESUME_CONTEXT }]
-                },
-                contents: conversationHistory
-            };
-
-            const response = await fetch(GEMINI_API_URL, {
+            const response = await fetch(CHAT_API_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(requestBody)
+                body: JSON.stringify({ contents: conversationHistory })
             });
 
             if (!response.ok) {
                 const errorData = await response.json().catch(() => ({}));
-                const errorMessage = errorData.error?.message || '';
+                const errorMessage = errorData.error?.message || errorData.error || '';
 
                 // If quota exceeded or rate limited, fall back to offline
-                if (response.status === 429 || errorMessage.includes('quota') || errorMessage.includes('RESOURCE_EXHAUSTED')) {
-                    console.warn('Gemini API quota exceeded. Using offline fallback.');
+                if (response.status === 429 || /quota|RESOURCE_EXHAUSTED/i.test(errorMessage)) {
+                    console.warn('Chat API quota exceeded. Using offline fallback.');
                     return getOfflineResponse(userMessage);
                 }
 
@@ -512,8 +499,8 @@ Remember: Only answer based on the above information. Be helpful and represent S
 
             return aiText;
         } catch (err) {
-            // Network error or any other failure — fall back to offline
-            console.warn('Gemini API error, using offline fallback:', err.message);
+            // Network error, proxy unavailable, or any other failure — fall back to offline
+            console.warn('Chat API error, using offline fallback:', err.message);
             return getOfflineResponse(userMessage);
         }
     }
