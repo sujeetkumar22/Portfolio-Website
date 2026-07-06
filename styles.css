@@ -123,15 +123,21 @@ body.cursor-hover .cursor-outline {
 /* ---------- Navbar ---------- */
 .navbar {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    transition: background 0.4s, border-color 0.4s, backdrop-filter 0.4s;
+    transition: border-color 0.4s;
     border-bottom: 1px solid transparent;
 }
-.navbar.scrolled {
+/* The blur lives on a pseudo-element, NOT on .navbar itself: backdrop-filter
+   on the navbar would turn it into the containing block for the fixed
+   fullscreen mobile menu, squashing the overlay to the navbar's height. */
+.navbar::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
     background: rgba(6, 6, 9, 0.72);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    border-bottom-color: var(--border);
+    opacity: 0; transition: opacity 0.4s;
 }
+.navbar.scrolled { border-bottom-color: var(--border); }
+.navbar.scrolled::before { opacity: 1; }
 .nav-inner {
     max-width: var(--container); margin: 0 auto; padding: 18px 24px;
     display: flex; align-items: center; justify-content: space-between; gap: 24px;
@@ -430,14 +436,35 @@ body.menu-open .hamburger::after { transform: translateY(-1.6px) rotate(-45deg);
     transform: translateY(-6px);
     box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(129, 140, 248, 0.12);
 }
-.p-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
+.p-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; gap: 12px; flex-wrap: wrap; }
 .p-index { font-family: var(--font-mono); font-size: 13px; color: var(--text-3); letter-spacing: 0.1em; }
-.p-links { display: flex; gap: 18px; }
+.p-links { display: flex; gap: 10px; flex-wrap: wrap; }
 .p-links a {
-    font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--text-2); transition: color 0.3s;
+    font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 9px 18px; border-radius: 99px; display: inline-flex; align-items: center; gap: 6px;
+    transition: transform 0.3s var(--ease), box-shadow 0.3s, background 0.3s, border-color 0.3s, color 0.3s;
 }
-.p-links a:hover { color: var(--accent-1); }
+.p-links a.live {
+    background: var(--grad); color: #0a0a0d; font-weight: 600;
+    box-shadow: 0 4px 20px -4px rgba(129, 140, 248, 0.55);
+    animation: live-glow 2.8s ease-in-out infinite;
+}
+.p-links a.live:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px -4px rgba(129, 140, 248, 0.75);
+}
+.p-links a.src {
+    border: 1px solid var(--border-strong); color: var(--text);
+    background: rgba(255, 255, 255, 0.03);
+}
+.p-links a.src:hover {
+    transform: translateY(-2px); border-color: rgba(103, 232, 249, 0.55);
+    color: var(--accent-1); background: rgba(103, 232, 249, 0.06);
+}
+@keyframes live-glow {
+    0%, 100% { box-shadow: 0 4px 20px -4px rgba(129, 140, 248, 0.45); }
+    50% { box-shadow: 0 4px 26px -2px rgba(103, 232, 249, 0.75); }
+}
 .p-cat { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-2); }
 .p-title { font-size: 24px; font-weight: 460; letter-spacing: -0.01em; margin: 10px 0 12px; line-height: 1.2; }
 .p-desc { font-size: 14.5px; color: var(--text-2); flex: 1; }
@@ -695,7 +722,7 @@ body.menu-open .hamburger::after { transform: translateY(-1.6px) rotate(-45deg);
     .section { padding: 90px 0; }
     .nav-links {
         position: fixed; inset: 0; z-index: 101;
-        background: rgba(6, 6, 9, 0.97); backdrop-filter: blur(20px);
+        background: rgba(6, 6, 9, 0.985);
         display: flex; flex-direction: column; align-items: center; justify-content: center;
         gap: 30px; opacity: 0; pointer-events: none; transition: opacity 0.35s;
     }
