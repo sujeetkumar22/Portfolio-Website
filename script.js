@@ -344,7 +344,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function formatMessage(text) {
         let formatted = escapeHtml(text);
         formatted = formatted.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-        formatted = formatted.replace(/^[*\-•]\s+(.+)/gm, '<li>$1</li>');
+        formatted = formatted.replace(/^\s*[*\-•]\s+(.+)/gm, '<li>$1</li>');
         if (formatted.includes('<li>')) {
             formatted = formatted.replace(/((?:<li>.*?<\/li>\n?)+)/gs, '<ul>$1</ul>');
         }
