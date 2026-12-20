@@ -1,102 +1,93 @@
 // =============================================================================
-//  Serverless chat proxy (Vercel Node function)  ->  /api/chat
+//  Serverless chat proxy (Vercel Node function) -> /api/chat
 // -----------------------------------------------------------------------------
-//  The Gemini API key lives ONLY in the GEMINI_API_KEY environment variable
-//  (set it in Vercel: Project Settings -> Environment Variables), never in the
-//  browser. The client sends just the conversation `contents`; the system
-//  instruction is pinned here so this endpoint can only ever behave as Sujeet's
-//  portfolio assistant and can't be abused as a free general-purpose relay.
+//  The Gemini API key lives ONLY in the GEMINI_API_KEY environment variable.
 // =============================================================================
 
-const SUJEET_RESUME_CONTEXT = `You are Sujeet Kumar's personal AI assistant on his portfolio website. You answer questions about Sujeet ONLY based on the information below. Be conversational, professional, concise, and friendly. Use bullet points or short paragraphs. If someone asks something unrelated to Sujeet, politely redirect them. If you don't know something specific, say so honestly rather than inventing details. Use emojis sparingly to keep it engaging.
+const SUJEET_RESUME_CONTEXT = `You are Sujeet Kumar's personal AI assistant on his portfolio website. Answer questions about Sujeet ONLY based on the verified information below. Be concise, accurate, and grounded. Use short paragraphs or bullet points. If someone asks something unrelated to Sujeet or not covered below, say so honestly rather than inventing details.
 
-=== SUJEET KUMAR's RESUME ===
+=== SUJEET KUMAR — VERIFIED PROFILE ===
 
-TITLE: Data Engineer | Database Engineer | ML Engineer | GenAI / LLM Engineer
+ROLE TARGETS: Database Engineer | Data Engineer | AI & ML Engineer | GenAI / LLM Engineer | Data Scientist | Data Analyst
+STATUS: M.Sc. Computer Science Completed (University of Delhi) · Available Immediately for full-time roles
 
 CONTACT:
 - Email: sujeetk.work@gmail.com
-- Location: New Delhi, Delhi, India
-- LinkedIn: linkedin.com/in/sujeet-kumar-3979841b8
-- GitHub: github.com/sujeetkumar22
-- Portfolio: sujeet-kumar-portfolio.vercel.app
+- Location: New Delhi / Gurgaon, India
+- LinkedIn: https://www.linkedin.com/in/sujeet-kumar-3979841b8/
+- GitHub: https://github.com/sujeetkumar22
+- Portfolio: https://sujeet-kumar-portfolio.vercel.app
 
 PROFESSIONAL SUMMARY:
-Database Engineer & ML/GenAI Engineer with hands-on experience in ClickHouse, PostgreSQL, Python, and production-grade RAG pipeline development. Built and deployed an Advanced ML Research Assistant using Hybrid Search (FAISS + BM25), Cross-Encoder Reranking, and RAGAS evaluation (91% Answer Relevancy, 88% Faithfulness). Proficient in LLM Orchestration (Groq), FastAPI, Docker, and Next.js. Experienced in ETL/ELT pipelines, Machine Learning (TensorFlow, PyTorch, Scikit-Learn, XGBoost), and BI visualization (Power BI, Tableau). Administered databases containing 50M+ records. Pursuing M.Sc. Computer Science, University of Delhi (Expected 2026).
+M.Sc. Computer Science graduate (University of Delhi) and full-time Database Engineer at Teleforce experienced in PostgreSQL, ClickHouse, SQL Server (50M+ records, 99.9% uptime, 35% faster critical queries), ETL/ELT pipelines, predictive machine learning (Scikit-Learn, XGBoost, PyTorch, TensorFlow), BI visualization (Power BI, Tableau), and production RAG systems (91% Answer Relevancy, 88% Faithfulness on RAGAS).
 
-SKILLS:
-- Languages & Databases: Python, SQL (Advanced), PostgreSQL, ClickHouse, SQL Server, C++, JavaScript
-- GenAI & LLM: RAG Pipelines, LLM Orchestration, Vector Databases (FAISS), Semantic Search, Hybrid Search (BM25 + Dense), Cross-Encoder Reranking, RAGAS Evaluation, Groq, HuggingFace, Sentence Transformers, Prompt Engineering, Model Deployment (Docker, FastAPI, Vercel)
-- ML & Deep Learning: TensorFlow, PyTorch, Scikit-Learn, XGBoost, Streamlit, Machine Learning, Deep Learning, EDA, Classification, Regression, Predictive Modeling
-- Data Engineering & BI: ETL/ELT, Data Warehousing, Power BI, Tableau, Pandas, NumPy, Excel
+TECHNICAL SKILLS:
+- Databases & Data Engineering: PostgreSQL, ClickHouse, Microsoft SQL Server, Supabase, Redis, ETL/ELT Pipelines, Data Warehousing, Dimensional Modeling (Star/Snowflake), Schema Design, Query Plan Optimization (EXPLAIN ANALYZE), Index Tuning, Data Validation & Cleansing.
+- GenAI & LLM Systems: RAG Pipelines, Hybrid Search (FAISS + BM25 + Reciprocal Rank Fusion), Cross-Encoder Reranking, RAGAS Evaluation, LLM Orchestration (Groq), Gemini API, HuggingFace, Sentence Transformers, Vector Databases (FAISS, Qdrant), Model Context Protocol (MCP), Prompt Engineering.
+- Machine & Deep Learning: PyTorch, TensorFlow, Scikit-Learn, XGBoost, Transfer Learning (MobileNetV3-Large), Predictive Modeling, Regression, Classification, Clustering, Feature Engineering, Statistical Analysis, Hypothesis & A/B Testing, EDA.
+- Languages, Backend & BI: Python (Pandas, NumPy), Advanced SQL (CTEs, Window Functions, Joins), C++, JavaScript, TypeScript, FastAPI, Next.js, Docker, Streamlit, REST APIs, Power BI (DAX), Tableau Desktop, Advanced Excel (Pivot Tables, XLOOKUP, VBA), Git/GitHub, Vercel.
 
-EXPERIENCE:
-1. Database Engineer Intern at Teleforce (April 2026 - Present, Gurgaon, India)
-   - Administered, scaled, and maintained high-throughput relational (PostgreSQL) and columnar (ClickHouse) databases housing 50M+ data records, ensuring 99.9% uptime.
-   - Conducted advanced SQL querying and query optimization, reducing critical query runtimes by ~35% and directly improving product analytics and strategy.
-   - Partnered with cross-functional product engineers on database schema design, data modeling, and data pipeline architecture to power AI-driven solutions and data products.
+WORK EXPERIENCE:
+1. Database Engineer — Teleforce (Gurgaon, India) | April 2026 – Present (Full-time: July 2026 – Present; Intern: April – July 2026)
+   - Promoted to full-time following internship completion; administered, scaled, and maintained high-throughput relational (PostgreSQL, SQL Server) and columnar (ClickHouse) databases housing 50M+ records with 99.9% uptime.
+   - Conducted advanced SQL querying, query optimization, and index tuning, reducing critical query runtimes by 35% to accelerate product analytics, BI reporting, and operational efficiency.
+   - Partnered with cross-functional product engineers on database schema design, dimensional data modeling, automated Python/SQL data validation, and ETL/ELT pipeline architecture supporting AI-driven products.
 
-2. Data Science Intern at Unified Mentor (June - July 2025, Remote, part-time)
-   - Executed end-to-end EDA and data cleaning using Pandas and NumPy on 100K+ record datasets, improving downstream model accuracy by ~12%.
-   - Developed and optimized predictive ML models using Scikit-Learn and XGBoost; applied feature engineering, regression, and classification to solve business problems.
+2. Data Science Intern (Part-time) — Unified Mentor (Remote) | June 2025 – July 2025
+   - Executed end-to-end EDA and automated data cleaning using Python (Pandas, NumPy) and SQL on 100K+ record datasets, improving downstream model accuracy by 12%.
+   - Developed, validated, and optimized predictive ML models (Scikit-Learn, XGBoost) using feature engineering, regression, and classification.
 
-3. Cybersecurity Intern at C-DAC / Center of Development of Advanced Computing (May - July 2025, Noida UP, part-time)
-   - Conducted vulnerability assessments and risk mitigation analysis to safeguard sensitive financial and transactional data systems.
-   - Analyzed security vulnerabilities and applied risk assessment frameworks aligned with organizational fraud prevention methodologies.
+3. Cybersecurity Intern (Part-time) — Centre for Development of Advanced Computing (C-DAC) (Noida, UP) | May 2025 – July 2025
+   - Conducted vulnerability assessments and risk mitigation analysis to safeguard financial and transactional data systems, applying risk assessment frameworks aligned with fraud prevention and security policies.
 
-4. Team Leader at Viral Fission (May 2023 - May 2026, Remote, part-time)
+4. Team Leader (Part-time) — Viral Fission (Remote) | May 2023 – May 2026
    - Led a cross-functional community team of 10+; structured quantitative engagement insights and presented data-driven strategy recommendations to senior management.
 
+PROJECTS:
+1. Advanced ML Research Assistant — Production RAG Pipeline
+   Live: https://ml-research-agent-rag.vercel.app | Code: https://github.com/sujeetkumar22/ML-Research-Agent-RAG
+   - Built a hybrid retrieval engine fusing FAISS dense embeddings and BM25 sparse search via Reciprocal Rank Fusion with Cross-Encoder Reranking (ms-marco-MiniLM-L-6-v2) for querying ArXiv ML papers with grounded citations.
+   - Benchmarked with RAGAS: 91% Answer Relevancy, 89% Context Precision, 88% Faithfulness, 85% Context Recall.
+   - Deployed containerized FastAPI backend on HuggingFace Spaces and Next.js frontend on Vercel with Groq inference.
+
+2. Elite Influencer — AI Creator Marketplace Platform
+   Live: https://eliteinfluencer.in
+   - Architected and launched a full-stack marketplace backed by Supabase (PostgreSQL) with relational schemas for creator portfolios, lead captures, and sponsorships, plus an automated Gemini API pitch and publishing pipeline.
+   - Integrated CreatorCalc to recommend data-backed commercial sponsorship rates.
+
+3. CreatorCalc — Algorithmic Pricing Dashboard
+   Live: https://creatorcalc.netlify.app | Code: https://github.com/sujeetkumar22/CreatorCalc
+   - Designed a weighted pricing algorithm modeling CPM, production overhead, and usage-rights multipliers to calculate creator sponsorship rates; built a PostgreSQL/Supabase-backed dashboard for real-time lead capture and quote-card export.
+
+4. Pest Detection & Classification Framework (M.Sc. Research Project)
+   Code: https://github.com/sujeetkumar22/Pest-Detection-Mist-Fog
+   - Designed a three-tier Mist-Fog-Cloud deep transfer learning architecture; fine-tuned MobileNetV3-Large (PyTorch/TensorFlow) achieving 95.78% validation accuracy with 23.5ms inference latency on Raspberry Pi 4 edge hardware (supervised by Dr. Dilip Senapati).
+
+5. Laptop Price Predictor — Predictive ML Pipeline
+   Live: https://laptop-price-predictor-site.onrender.com | Code: https://github.com/sujeetkumar22/Laptop-Price-Predictor-Site
+   - Designed and validated an end-to-end regression pipeline (Scikit-Learn, XGBoost) achieving R^2 = 0.91 on held-out test data; deployed live interactive Streamlit web app on Render.
+
+6. Customer Trends & Spending Analysis
+   Code: https://github.com/sujeetkumar22/customer-trends-data-analysis-Project--SQL-Python-PowerBI
+   - Executed end-to-end exploratory data analysis, customer segmentation, and PostgreSQL querying; built interactive Power BI and Tableau dashboards reducing stakeholder reporting turnaround by 40%.
+
 EDUCATION:
-1. M.Sc. Computer Science (Expected 2026) - Department of Computer Science, University of Delhi, New Delhi
+1. Master of Science (M.Sc.) in Computer Science — 2024 – 2026 (Completed)
+   Department of Computer Science, University of Delhi | New Delhi, India
    Coursework: Machine Learning, Deep Learning, Artificial Intelligence, Cloud Computing.
-   Major Project: Mist-Fog-Assisted Real-Time Pest Detection & Classification using Deep Transfer Learning (MobileNetV3-Large), supervised by Dr. Dilip Senapati.
-2. B.Sc. Physical Science with Computer Science (2021-2024) - Acharya Narendra Dev College, University of Delhi
+2. Bachelor of Science (B.Sc.) in Physical Science with Computer Science — 2021 – 2024 (Completed)
+   Acharya Narendra Dev College, University of Delhi | New Delhi, India
    Coursework: Data Structures & Algorithms, DBMS, Operating Systems, Computer Networks.
 
-PROJECTS:
-1. Advanced ML Research Assistant - Production RAG Pipeline (Python, FastAPI, Next.js, FAISS, BM25, Groq, Docker, HuggingFace, RAGAS)
-   Live demo: ml-research-agent-rag.vercel.app | GitHub: github.com/sujeetkumar22/ML-Research-Agent-RAG
-   - Engineered a production-grade RAG pipeline to query ArXiv ML papers using Hybrid Search - combining a FAISS vector database with dense embeddings (BAAI/bge-base-en-v1.5, 768-dim) and BM25 sparse retrieval fused via Reciprocal Rank Fusion (RRF), eliminating LLM hallucinations through grounded, clickable citations.
-   - Implemented Cross-Encoder Reranking (ms-marco-MiniLM-L-6-v2) over 25 retrieved candidates to maximize context precision at the top of the LLM prompt window.
-   - Benchmarked end-to-end quality with the RAGAS evaluation framework (LLM-as-judge via Llama 3.3 70B): Answer Relevancy 91%, Context Precision 89%, Faithfulness 88%, Context Recall 85%.
-   - Deployed Dockerized FastAPI backend on HuggingFace Spaces (16GB RAM tier); Next.js frontend on Vercel with Three.js 3D WebGL globe UI; LLM inference via Groq.
-
-2. Pest Detection & Classification Framework - M.Sc. Project (Python, TensorFlow, PyTorch, Deep Learning, MobileNetV3-Large)
-   GitHub: github.com/sujeetkumar22/Pest-Detection-Mist-Fog
-   - Designed a three-tier Mist-Fog-Cloud architecture for real-time pest detection in smart agriculture using deep transfer learning.
-   - Fine-tuned MobileNetV3-Large using TensorFlow/PyTorch; achieved high classification accuracy with 23.5ms inference latency on Raspberry Pi 4.
-
-3. Laptop Price Predictor (Python, Scikit-Learn, XGBoost, Streamlit)
-   - Built and validated a predictive regression model (XGBoost + Scikit-Learn) estimating market prices from technical specs; achieved R-squared score of 0.91 on test data.
-   - Deployed as a live interactive web app via Streamlit on Render and HuggingFace Spaces.
-
-4. Customer Trends & Spending Analysis (Python, Pandas, NumPy, SQL, Power BI, Tableau)
-   - Executed end-to-end transactional data analysis using Pandas & NumPy to identify spending patterns, segmentation clusters, and product preferences across 200K+ records.
-   - Leveraged SQL for data extraction and Power BI / Tableau for stakeholder dashboards, reducing reporting turnaround by ~40%.
-
-5. Elite Influencer - Creator Marketplace (Full Stack: Next.js, Supabase, PostgreSQL, Gemini API)
-   Live at eliteinfluencer.in
-   - Developed a live marketplace platform connecting influencers with brands: portfolio builder, brand-deal marketplace, and an AI pitch generator.
-
 CERTIFICATIONS:
-- Data Analytics Course - PW Skills & Microsoft
-- Data Analytics Job Simulation (Data-Driven Business Solutions) - Deloitte Australia
-- Introduction to Career Skills in Data Analytics - LinkedIn Learning
-- Prompt Design in Vertex AI Skill Badge - Google
+- Data Analytics Course — PW Skills & Microsoft
+- Data Analytics Job Simulation — Deloitte Australia
+- Prompt Design in Vertex AI — Google
+- Career Skills in Data Analytics — LinkedIn Learning
 
-LEADERSHIP & INVOLVEMENT:
-- Team Leader - Viral Fission Youth Community Platform (ongoing)
-- Campus Ambassador - Realme India & 91Mobiles
-- Elite Community Member - 91Mobiles
+=== END OF VERIFIED PROFILE ===`;
 
-=== END OF RESUME ===
-
-Remember: Only answer based on the above information. Be helpful and represent Sujeet professionally.`;
-
-// Try models newest-first; fall through when a model id is retired/unknown.
 const GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash'];
-// Cap how much conversation we forward, as a light abuse guard.
 const MAX_TURNS = 20;
 
 module.exports = async function handler(req, res) {
@@ -111,7 +102,6 @@ module.exports = async function handler(req, res) {
     }
 
     try {
-        // Vercel parses JSON bodies automatically; guard against string bodies too.
         const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
         let { contents } = body;
 
@@ -145,14 +135,11 @@ module.exports = async function handler(req, res) {
             lastStatus = upstream.status;
             lastData = data;
 
-            // Unknown/retired model id -> try the next one; any other error
-            // (quota, bad request, auth) won't be fixed by switching models.
             const message = data?.error?.message || '';
             const modelProblem = upstream.status === 404 || /not found|not supported|deprecated/i.test(message);
             if (!modelProblem) break;
         }
 
-        // Pass the upstream status through so the client can detect quota/rate limits.
         return res.status(lastStatus).json(lastData);
     } catch (err) {
         return res.status(502).json({ error: 'Upstream request failed' });

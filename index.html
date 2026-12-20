@@ -1,38 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sujeet Kumar — Data, ML &amp; GenAI Engineer</title>
+    <title>Sujeet Kumar — Database, Data &amp; ML/GenAI Engineer</title>
 
     <!-- SEO -->
-    <meta name="description" content="Sujeet Kumar — Data Engineer, Database Engineer, ML & GenAI/LLM Engineer in New Delhi. Production RAG pipelines, PostgreSQL & ClickHouse at 50M+ records, TensorFlow/PyTorch, and BI. M.Sc. Computer Science, University of Delhi.">
+    <meta name="description" content="Sujeet Kumar — Database Engineer at Teleforce (PostgreSQL & ClickHouse at 50M+ records), Data Engineer, and ML/GenAI Engineer. M.Sc. Computer Science (University of Delhi). Production RAG pipelines, ETL/ELT, and predictive ML.">
     <meta name="author" content="Sujeet Kumar">
-    <meta name="keywords" content="Sujeet Kumar, Data Engineer, GenAI Engineer, LLM Engineer, RAG, Machine Learning, Database Engineer, PostgreSQL, ClickHouse, Python, SQL, Portfolio, New Delhi">
-    <meta name="theme-color" content="#060609">
+    <meta name="keywords" content="Sujeet Kumar, Database Engineer, Data Engineer, GenAI Engineer, LLM Engineer, Data Scientist, PostgreSQL, ClickHouse, RAG, FAISS, Python, SQL, University of Delhi">
+    <meta name="theme-color" content="#F6F5F0">
     <link rel="canonical" href="https://sujeet-kumar-portfolio.vercel.app/">
 
-    <!-- Open Graph / social sharing -->
+    <!-- Open Graph / Social -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Sujeet Kumar — Data, ML &amp; GenAI Engineer">
-    <meta property="og:description" content="Production RAG pipelines, 50M+ record databases, and machine learning systems — from raw data to deployment.">
+    <meta property="og:title" content="Sujeet Kumar — Database, Data &amp; ML/GenAI Engineer">
+    <meta property="og:description" content="Database Engineer at Teleforce (50M+ PostgreSQL & ClickHouse records), M.Sc. Computer Science (University of Delhi). Production RAG systems, ETL/ELT pipelines, and ML.">
     <meta property="og:url" content="https://sujeet-kumar-portfolio.vercel.app/">
     <meta property="og:image" content="https://sujeet-kumar-portfolio.vercel.app/profile.png">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Sujeet Kumar — Data, ML &amp; GenAI Engineer">
-    <meta name="twitter:description" content="Production RAG pipelines, 50M+ record databases, and machine learning systems — from raw data to deployment.">
+    <meta name="twitter:title" content="Sujeet Kumar — Database, Data &amp; ML/GenAI Engineer">
+    <meta name="twitter:description" content="50M+ record PostgreSQL & ClickHouse administration, production RAG pipelines, and predictive ML systems.">
     <meta name="twitter:image" content="https://sujeet-kumar-portfolio.vercel.app/profile.png">
 
-    <!-- Structured data -->
+    <!-- Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Sujeet Kumar",
-      "jobTitle": "Data Engineer & GenAI/LLM Engineer",
+      "jobTitle": "Database Engineer, Data Engineer & ML/GenAI Engineer",
       "email": "mailto:sujeetk.work@gmail.com",
       "url": "https://sujeet-kumar-portfolio.vercel.app/",
       "address": { "@type": "PostalAddress", "addressLocality": "New Delhi", "addressCountry": "IN" },
+      "worksFor": { "@type": "Organization", "name": "Teleforce" },
       "alumniOf": "University of Delhi",
       "sameAs": [
         "https://github.com/sujeetkumar22",
@@ -41,239 +42,236 @@
     }
     </script>
 
-    <!-- Inline favicon -->
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23060609'/%3E%3Ctext x='50' y='70' font-size='60' font-family='Georgia,serif' font-style='italic' font-weight='600' text-anchor='middle' fill='%23a5b4fc'%3ES%3C/text%3E%3C/svg%3E">
+    <!-- Prevent theme flash -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('sk-theme');
+                var theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) {}
+        })();
+    </script>
 
-    <!-- Fonts -->
+    <!-- Inline architectural monogram favicon -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23111214'/%3E%3Ctext x='32' y='41' font-family='system-ui,sans-serif' font-size='26' font-weight='600' letter-spacing='-1' text-anchor='middle' fill='%23F6F5F0'%3ESK%3C/text%3E%3C/svg%3E">
+
+    <!-- Fonts: Geist + Geist Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,340;0,9..144,420;0,9..144,520;1,9..144,340;1,9..144,420&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="cursor-dot" aria-hidden="true"></div>
-    <div class="cursor-outline" aria-hidden="true"></div>
-
-    <!-- Ambient background -->
-    <div class="bg-aurora" aria-hidden="true"></div>
-    <div class="bg-grid" aria-hidden="true"></div>
-    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <a href="#main-content" class="skip-link">Skip to content</a>
 
     <!-- ============ NAVIGATION ============ -->
-    <header class="navbar">
-        <div class="nav-inner">
-            <a href="#home" class="logo" aria-label="Sujeet Kumar — home">
-                <span class="logo-mark">S</span><span class="logo-text">ujeet Kumar</span>
+    <header class="site-header" id="site-header">
+        <div class="container header-inner">
+            <a href="#top" class="brand" aria-label="Sujeet Kumar — Home">
+                <span class="brand-mark" aria-hidden="true">SK</span>
+                <span class="brand-text">
+                    <strong>Sujeet Kumar</strong>
+                    <span class="brand-loc">New Delhi / Gurgaon</span>
+                </span>
             </a>
-            <nav class="nav-links" id="primary-nav" aria-label="Primary">
-                <a href="#about">About</a>
+
+            <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
                 <a href="#experience">Experience</a>
-                <a href="#projects">Projects</a>
-                <a href="#skills">Skills</a>
+                <a href="#projects">Work</a>
+                <a href="#skills">Capabilities</a>
                 <a href="#education">Education</a>
                 <a href="#contact">Contact</a>
             </nav>
-            <div class="nav-actions">
-                <a href="https://github.com/sujeetkumar22" target="_blank" rel="noopener" class="nav-icon" aria-label="GitHub profile" title="GitHub">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 0.3a12 12 0 0 0-3.8 23.38c0.6 0.12 0.83-0.26 0.83-0.57L9 21.07c-3.34 0.72-4.04-1.61-4.04-1.61-0.55-1.39-1.34-1.76-1.34-1.76-1.08-0.74 0.09-0.73 0.09-0.73 1.2 0.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 0.1-0.78 0.42-1.31 0.76-1.61-2.66-0.3-5.47-1.33-5.47-5.93 0-1.31 0.47-2.38 1.24-3.22-0.13-0.3-0.54-1.52 0.12-3.18 0 0 1-0.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23 0.66 1.66 0.25 2.88 0.12 3.18 0.77 0.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.49 5.92 0.43 0.37 0.82 1.1 0.82 2.22l-0.01 3.29c0 0.32 0.22 0.7 0.84 0.57A12 12 0 0 0 12 0.3z"/></svg>
+
+            <div class="header-actions">
+                <button type="button" id="cmd-trigger" class="icon-pill cmd-btn" aria-label="Open command menu (Ctrl+K)" title="Quick jump (Ctrl+K)">
+                    <span class="cmd-label">Index</span>
+                    <kbd>⌘K</kbd>
+                </button>
+                <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch color theme" title="Toggle light/dark mode">
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+                <a href="Sujeet_Kumar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm nav-resume">
+                    Résumé <span aria-hidden="true">↗</span>
                 </a>
-                <a href="https://www.linkedin.com/in/sujeet-kumar-3979841b8/" target="_blank" rel="noopener" class="nav-icon" aria-label="LinkedIn profile" title="LinkedIn">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-0.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h0.05c0.48-0.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C0.79 0 0 0.77 0 1.72v20.55C0 23.23 0.79 24 1.77 24h20.45c0.98 0 1.78-0.77 1.78-1.73V1.72C24 0.77 23.2 0 22.22 0z"/></svg>
-                </a>
-                <a href="Sujeet_Kumar_Resume.pdf" target="_blank" class="btn btn-ghost nav-resume">
-                    Résumé <span class="btn-arrow">↓</span>
-                </a>
-                <button class="menu-btn" aria-label="Toggle navigation menu" aria-controls="primary-nav" aria-expanded="false">
-                    <span class="hamburger"></span>
+                <button type="button" class="menu-btn" id="menu-btn" aria-label="Toggle navigation menu" aria-controls="primary-nav" aria-expanded="false">
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
                 </button>
             </div>
         </div>
     </header>
 
-    <main id="home">
+    <main id="main-content">
         <!-- ============ HERO ============ -->
-        <section class="hero">
-            <div class="container hero-grid">
-                <div class="hero-copy">
-                    <p class="eyebrow reveal"><span class="eyebrow-dash"></span>DATA · DATABASE · ML · <span class="rotating-role" aria-hidden="true">GENAI ENGINEER</span></p>
-                    <h1 class="hero-title reveal delay-1">
-                        Turning raw data into<br>
-                        <em class="grad-text">intelligent systems</em> —<br>
-                        from pipeline to production.
-                    </h1>
-                    <p class="hero-sub reveal delay-2">
-                        I'm <strong>Sujeet Kumar</strong> — I build production RAG pipelines, administer
-                        databases at the 50-million-record scale, and ship machine learning models
-                        that hold up in the real world. Currently a Database Engineer at Teleforce and
-                        an M.Sc. Computer Science candidate at the University of Delhi.
-                    </p>
-                    <div class="hero-cta reveal delay-3">
-                        <a href="#projects" class="btn btn-solid">Explore Projects <span class="btn-arrow">→</span></a>
-                        <a href="Sujeet_Kumar_Resume.pdf" download="Sujeet_Kumar_Resume.pdf" class="btn btn-ghost">Download Résumé</a>
-                    </div>
-                    <div class="hero-meta reveal delay-4">
-                        <span class="meta-item"><span class="pulse-dot"></span>Open to opportunities</span>
-                        <span class="meta-sep"></span>
-                        <span class="meta-item">New Delhi, India</span>
-                        <span class="meta-sep"></span>
-                        <span class="meta-item">University of Delhi</span>
-                    </div>
-                </div>
-
-                <div class="hero-visual reveal delay-2">
-                    <div class="portrait-frame tilt-card">
-                        <picture>
-                            <source srcset="profile.webp" type="image/webp">
-                            <img src="profile.png" alt="Portrait of Sujeet Kumar" class="portrait-img" width="400" height="600" fetchpriority="high" decoding="async">
-                        </picture>
-                        <div class="portrait-ring" aria-hidden="true"></div>
-                        <div class="float-chip chip-1"><span class="chip-num">91%</span><span class="chip-label">RAGAS Answer Relevancy</span></div>
-                        <div class="float-chip chip-2"><span class="chip-num">50M+</span><span class="chip-label">Records Administered</span></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Stats strip -->
+        <section id="top" class="hero">
             <div class="container">
-                <div class="stats-strip reveal delay-4">
-                    <div class="stat">
-                        <span class="stat-num font-serif"><span class="count-up" data-target="50" data-suffix="M+">0</span></span>
-                        <span class="stat-label">DB records administered</span>
+                <div class="status-bar">
+                    <div class="status-left">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span>M.Sc. Computer Science Completed (University of Delhi) · Available Immediately</span>
                     </div>
-                    <div class="stat">
-                        <span class="stat-num font-serif"><span class="count-up" data-target="91" data-suffix="%">0</span></span>
-                        <span class="stat-label">RAGAS answer relevancy</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-num font-serif"><span class="count-up" data-target="0.91" data-decimals="2">0</span></span>
-                        <span class="stat-label">R² — price prediction model</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-num font-serif"><span class="count-up" data-target="23.5" data-decimals="1" data-suffix="ms">0</span></span>
-                        <span class="stat-label">Edge inference latency</span>
+                    <div class="status-right">
+                        <span>DATABASE ENGINEER · TELEFORCE</span>
                     </div>
                 </div>
-            </div>
-        </section>
 
-        <!-- Tech ticker -->
-        <div class="ticker" aria-hidden="true">
-            <div class="ticker-track">
-                <span>PostgreSQL</span><i>◆</i><span>ClickHouse</span><i>◆</i><span>Python</span><i>◆</i><span>FAISS</span><i>◆</i><span>BM25</span><i>◆</i><span>Groq</span><i>◆</i><span>PyTorch</span><i>◆</i><span>TensorFlow</span><i>◆</i><span>XGBoost</span><i>◆</i><span>FastAPI</span><i>◆</i><span>Docker</span><i>◆</i><span>Next.js</span><i>◆</i><span>HuggingFace</span><i>◆</i><span>RAGAS</span><i>◆</i><span>Power BI</span><i>◆</i><span>Tableau</span><i>◆</i>
-                <span>PostgreSQL</span><i>◆</i><span>ClickHouse</span><i>◆</i><span>Python</span><i>◆</i><span>FAISS</span><i>◆</i><span>BM25</span><i>◆</i><span>Groq</span><i>◆</i><span>PyTorch</span><i>◆</i><span>TensorFlow</span><i>◆</i><span>XGBoost</span><i>◆</i><span>FastAPI</span><i>◆</i><span>Docker</span><i>◆</i><span>Next.js</span><i>◆</i><span>HuggingFace</span><i>◆</i><span>RAGAS</span><i>◆</i><span>Power BI</span><i>◆</i><span>Tableau</span><i>◆</i>
-            </div>
-        </div>
+                <div class="hero-grid">
+                    <div class="hero-copy">
+                        <p class="kicker">Data Engineering · Databases · ML &amp; GenAI Systems</p>
+                        <h1 class="hero-title">
+                            Engineering reliable data infrastructure and production AI systems.
+                        </h1>
+                        <p class="hero-lead">
+                            I'm <strong>Sujeet Kumar</strong>, a full-time Database Engineer at <strong>Teleforce</strong> administering 50M+ record PostgreSQL and ClickHouse clusters at 99.9% uptime. With an M.Sc. in Computer Science from the University of Delhi, I work across the full lifecycle — from SQL query tuning and ETL/ELT pipelines to predictive ML models and RAGAS-benchmarked RAG systems.
+                        </p>
 
-        <!-- ============ ABOUT ============ -->
-        <section id="about" class="section">
-            <div class="container">
-                <div class="section-head reveal">
-                    <span class="section-index">01</span>
-                    <h2 class="section-title font-serif">About</h2>
-                </div>
-                <div class="about-grid">
-                    <div class="about-copy reveal">
-                        <p class="about-lede font-serif">
-                            Engineering the full journey of data — <em class="grad-text">storage, intelligence, and delivery.</em>
-                        </p>
-                        <p>
-                            I work across the modern data and AI stack: administering high-throughput
-                            <strong>PostgreSQL</strong> and <strong>ClickHouse</strong> databases, building
-                            <strong>ETL/ELT pipelines</strong>, training and validating ML models with
-                            <strong>TensorFlow, PyTorch, Scikit-Learn and XGBoost</strong>, and shipping
-                            <strong>production-grade GenAI systems</strong> — including an advanced ML research
-                            assistant built on hybrid retrieval and rigorous RAGAS evaluation.
-                        </p>
-                        <p>
-                            My background also includes cybersecurity work at C-DAC and years of community
-                            leadership — I care as much about how systems are protected and communicated
-                            as how they're built.
-                        </p>
+                        <div class="hero-actions">
+                            <a href="#projects" class="btn btn-primary">
+                                Explore Selected Work <span aria-hidden="true">↓</span>
+                            </a>
+                            <button type="button" class="btn btn-outline copy-email-btn" data-email="sujeetk.work@gmail.com">
+                                <span class="copy-email-text">sujeetk.work@gmail.com</span>
+                                <span class="copy-badge" aria-live="polite">Copy</span>
+                            </button>
+                        </div>
+
+                        <div class="hero-links">
+                            <a href="https://github.com/sujeetkumar22" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                            <span class="sep" aria-hidden="true">/</span>
+                            <a href="https://www.linkedin.com/in/sujeet-kumar-3979841b8/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                            <span class="sep" aria-hidden="true">/</span>
+                            <a href="Sujeet_Kumar_Resume.pdf" target="_blank" rel="noopener noreferrer">View Résumé (PDF) ↗</a>
+                        </div>
                     </div>
-                    <div class="discipline-cards">
-                        <div class="d-card reveal">
-                            <span class="d-index">a.</span>
-                            <h3>Data &amp; Database Engineering</h3>
-                            <p>High-throughput PostgreSQL &amp; ClickHouse administration, query optimization (~35% faster critical queries), schema design, and ETL/ELT pipeline architecture.</p>
-                        </div>
-                        <div class="d-card reveal delay-1">
-                            <span class="d-index">b.</span>
-                            <h3>Machine &amp; Deep Learning</h3>
-                            <p>Predictive modeling with Scikit-Learn and XGBoost, deep transfer learning with TensorFlow/PyTorch, and end-to-end EDA that measurably lifts model accuracy.</p>
-                        </div>
-                        <div class="d-card reveal delay-2">
-                            <span class="d-index">c.</span>
-                            <h3>GenAI &amp; LLM Systems</h3>
-                            <p>Production RAG pipelines — hybrid search (FAISS + BM25), cross-encoder reranking, LLM orchestration via Groq, and benchmark-driven quality with RAGAS.</p>
-                        </div>
+
+                    <aside class="hero-portrait-col" aria-label="Portrait">
+                        <figure class="portrait-card">
+                            <div class="portrait-stage">
+                                <picture>
+                                    <source srcset="profile.webp" type="image/webp">
+                                    <img src="profile.png" alt="Portrait of Sujeet Kumar" class="portrait-img" width="400" height="600" fetchpriority="high" decoding="async">
+                                </picture>
+                            </div>
+                            <figcaption class="portrait-caption">
+                                <span>FIG. 01 — SUJEET KUMAR</span>
+                                <span>NEW DELHI, IN</span>
+                            </figcaption>
+                        </figure>
+                    </aside>
+                </div>
+
+                <!-- Verified Benchmark Ledger -->
+                <div class="metrics-ledger" role="region" aria-label="Key verified metrics">
+                    <div class="metric-cell">
+                        <span class="metric-value">50M+</span>
+                        <span class="metric-label">PostgreSQL &amp; ClickHouse records managed at 99.9% uptime</span>
+                    </div>
+                    <div class="metric-cell">
+                        <span class="metric-value">35%</span>
+                        <span class="metric-label">Reduction in critical analytical query execution latency</span>
+                    </div>
+                    <div class="metric-cell">
+                        <span class="metric-value">91%</span>
+                        <span class="metric-label">RAGAS answer relevancy on hybrid FAISS + BM25 pipeline</span>
+                    </div>
+                    <div class="metric-cell">
+                        <span class="metric-value">23.5ms</span>
+                        <span class="metric-label">Edge inference latency on Raspberry Pi 4 (MobileNetV3)</span>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- ============ EXPERIENCE ============ -->
-        <section id="experience" class="section section-alt">
+        <section id="experience" class="section">
             <div class="container">
-                <div class="section-head reveal">
-                    <span class="section-index">02</span>
-                    <h2 class="section-title font-serif">Experience</h2>
+                <div class="section-header">
+                    <span class="section-num">01 / EXPERIENCE</span>
+                    <h2 class="section-title">Career &amp; Engineering Impact</h2>
+                    <p class="section-note">Production database reliability, applied ML modeling, and security analysis.</p>
                 </div>
 
-                <div class="xp-list">
-                    <article class="xp-item reveal">
-                        <div class="xp-when">
-                            <span class="xp-date">Apr 2026 — Present</span>
-                            <span class="xp-badge live">Current</span>
+                <div class="ledger-list">
+                    <article class="ledger-row">
+                        <div class="ledger-meta">
+                            <span class="ledger-date">APR 2026 — PRESENT</span>
+                            <span class="pill pill-live">Promoted Full-Time</span>
+                            <span class="ledger-submeta">Full-time: Jul 2026 – Present<br>Intern: Apr – Jul 2026</span>
                         </div>
-                        <div class="xp-body">
-                            <h3 class="xp-role font-serif">Database Engineer Intern</h3>
-                            <p class="xp-org">Teleforce · Gurgaon, India</p>
-                            <ul>
-                                <li>Administered, scaled, and maintained high-throughput relational (PostgreSQL) and columnar (ClickHouse) databases housing <strong>50M+ records</strong> at <strong>99.9% uptime</strong>.</li>
-                                <li>Conducted advanced SQL querying and query optimization, cutting critical query runtimes by <strong>~35%</strong> and directly improving product analytics.</li>
-                                <li>Partnered with product engineers on schema design, data modeling, and pipeline architecture powering AI-driven products.</li>
+                        <div class="ledger-content">
+                            <div class="ledger-title-row">
+                                <h3>Database Engineer</h3>
+                                <span class="ledger-org">Teleforce · Gurgaon, India</span>
+                            </div>
+                            <ul class="ledger-bullets">
+                                <li>Promoted to full-time following internship completion; administered, scaled, and maintained high-throughput relational (<strong>PostgreSQL</strong>, <strong>SQL Server</strong>) and columnar (<strong>ClickHouse</strong>) databases housing <strong>50M+ records</strong> at <strong>99.9% uptime</strong>.</li>
+                                <li>Conducted advanced SQL querying (window functions, CTEs, multi-table joins), query plan tuning (<code>EXPLAIN ANALYZE</code>), and index optimization — cutting critical query runtimes by <strong>35%</strong> to accelerate BI reporting and product analytics.</li>
+                                <li>Partnered with cross-functional product engineers on database schema design, dimensional modeling, automated Python/SQL data validation, and ETL/ELT pipeline architecture supporting AI-driven products.</li>
                             </ul>
+                            <div class="micro-tags">
+                                <span>PostgreSQL</span><span>ClickHouse</span><span>SQL Optimization</span><span>ETL/ELT</span><span>Schema Design</span><span>Python</span>
+                            </div>
                         </div>
                     </article>
 
-                    <article class="xp-item reveal">
-                        <div class="xp-when">
-                            <span class="xp-date">Jun — Jul 2025</span>
+                    <article class="ledger-row">
+                        <div class="ledger-meta">
+                            <span class="ledger-date">JUN — JUL 2025</span>
+                            <span class="pill">Internship · Part-Time</span>
                         </div>
-                        <div class="xp-body">
-                            <h3 class="xp-role font-serif">Data Science Intern</h3>
-                            <p class="xp-org">Unified Mentor · Remote</p>
-                            <ul>
-                                <li>Executed end-to-end EDA and data cleaning with Pandas and NumPy on <strong>100K+ record</strong> datasets, improving downstream model accuracy by <strong>~12%</strong>.</li>
-                                <li>Developed and optimized predictive models with Scikit-Learn and XGBoost — feature engineering, regression, and classification on real business problems.</li>
+                        <div class="ledger-content">
+                            <div class="ledger-title-row">
+                                <h3>Data Science Intern</h3>
+                                <span class="ledger-org">Unified Mentor · Remote</span>
+                            </div>
+                            <ul class="ledger-bullets">
+                                <li>Executed end-to-end Exploratory Data Analysis (EDA) and automated data cleaning using Python (<strong>Pandas</strong>, <strong>NumPy</strong>) and SQL across <strong>100K+ record</strong> datasets, lifting downstream model accuracy by <strong>12%</strong>.</li>
+                                <li>Developed, validated, and tuned supervised predictive models (<strong>Scikit-Learn</strong>, <strong>XGBoost</strong>) applying feature engineering, regression, and classification to solve business problems.</li>
                             </ul>
+                            <div class="micro-tags">
+                                <span>Python</span><span>Pandas</span><span>NumPy</span><span>Scikit-Learn</span><span>XGBoost</span><span>SQL</span>
+                            </div>
                         </div>
                     </article>
 
-                    <article class="xp-item reveal">
-                        <div class="xp-when">
-                            <span class="xp-date">May — Jul 2025</span>
+                    <article class="ledger-row">
+                        <div class="ledger-meta">
+                            <span class="ledger-date">MAY — JUL 2025</span>
+                            <span class="pill">Internship · Part-Time</span>
                         </div>
-                        <div class="xp-body">
-                            <h3 class="xp-role font-serif">Cybersecurity Intern</h3>
-                            <p class="xp-org">C-DAC · Noida, India</p>
-                            <ul>
-                                <li>Conducted vulnerability assessments and risk mitigation analysis to safeguard sensitive financial and transactional data systems.</li>
-                                <li>Applied risk assessment frameworks aligned with organizational fraud prevention methodologies.</li>
+                        <div class="ledger-content">
+                            <div class="ledger-title-row">
+                                <h3>Cybersecurity Intern</h3>
+                                <span class="ledger-org">Centre for Development of Advanced Computing (C-DAC) · Noida, UP</span>
+                            </div>
+                            <ul class="ledger-bullets">
+                                <li>Conducted vulnerability assessments and risk mitigation analysis to safeguard financial and transactional data systems, applying structured risk frameworks aligned with fraud prevention and security policies.</li>
                             </ul>
+                            <div class="micro-tags">
+                                <span>Vulnerability Assessment</span><span>Risk Mitigation</span><span>Data Security</span>
+                            </div>
                         </div>
                     </article>
 
-                    <article class="xp-item reveal">
-                        <div class="xp-when">
-                            <span class="xp-date">May 2023 — May 2026</span>
+                    <article class="ledger-row">
+                        <div class="ledger-meta">
+                            <span class="ledger-date">MAY 2023 — MAY 2026</span>
+                            <span class="pill">Leadership · Part-Time</span>
                         </div>
-                        <div class="xp-body">
-                            <h3 class="xp-role font-serif">Team Leader</h3>
-                            <p class="xp-org">Viral Fission · Remote</p>
-                            <ul>
-                                <li>Led a cross-functional community team of <strong>10+</strong>; structured quantitative engagement insights and presented data-driven strategy to senior management.</li>
+                        <div class="ledger-content">
+                            <div class="ledger-title-row">
+                                <h3>Team Leader</h3>
+                                <span class="ledger-org">Viral Fission · Remote</span>
+                            </div>
+                            <ul class="ledger-bullets">
+                                <li>Led a cross-functional community team of <strong>10+</strong> members; structured quantitative engagement insights and presented data-driven execution strategies to senior management.</li>
                             </ul>
+                            <div class="micro-tags">
+                                <span>Team Leadership</span><span>Stakeholder Reporting</span><span>Engagement Analytics</span>
+                            </div>
                         </div>
                     </article>
                 </div>
@@ -281,187 +279,298 @@
         </section>
 
         <!-- ============ PROJECTS ============ -->
-        <section id="projects" class="section">
+        <section id="projects" class="section section-tinted">
             <div class="container">
-                <div class="section-head reveal">
-                    <span class="section-index">03</span>
-                    <h2 class="section-title font-serif">Selected Work</h2>
-                    <a href="https://github.com/sujeetkumar22?tab=repositories" target="_blank" rel="noopener" class="section-link">All repositories →</a>
+                <div class="section-header section-header-split">
+                    <div>
+                        <span class="section-num">02 / SELECTED WORK</span>
+                        <h2 class="section-title">Deployed Systems &amp; Case Studies</h2>
+                    </div>
+                    <div class="project-controls">
+                        <div class="filter-tabs" role="tablist" aria-label="Filter projects by domain">
+                            <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All (6)</button>
+                            <button type="button" class="filter-tab" data-filter="ai" role="tab" aria-selected="false">GenAI &amp; ML</button>
+                            <button type="button" class="filter-tab" data-filter="data" role="tab" aria-selected="false">Data &amp; BI</button>
+                            <button type="button" class="filter-tab" data-filter="product" role="tab" aria-selected="false">Full-Stack</button>
+                        </div>
+                        <a href="https://github.com/sujeetkumar22?tab=repositories" target="_blank" rel="noopener noreferrer" class="text-link">All repositories ↗</a>
+                    </div>
                 </div>
 
-                <!-- Featured project -->
-                <article class="featured-project reveal">
-                    <div class="fp-glow" aria-hidden="true"></div>
-                    <div class="fp-head">
-                        <span class="fp-tag">Featured · Production GenAI</span>
-                        <div class="fp-links">
-                            <a href="https://ml-research-agent-rag.vercel.app" target="_blank" rel="noopener" class="btn btn-solid btn-sm">Live Demo <span class="btn-arrow">↗</span></a>
-                            <a href="https://github.com/sujeetkumar22/ML-Research-Agent-RAG" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Source</a>
+                <!-- Flagship Case Study -->
+                <article class="flagship-card project-item" data-category="ai">
+                    <div class="flagship-top">
+                        <span class="pill pill-accent">01 · Flagship Production RAG System</span>
+                        <div class="card-links">
+                            <a href="https://ml-research-agent-rag.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live Demo ↗</a>
+                            <a href="https://github.com/sujeetkumar22/ML-Research-Agent-RAG" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Source Code ↗</a>
                         </div>
                     </div>
-                    <h3 class="fp-title font-serif">Advanced ML Research Assistant <em class="grad-text">— Production RAG Pipeline</em></h3>
-                    <p class="fp-desc">
-                        A production-grade retrieval-augmented generation system for querying ArXiv ML papers.
-                        Hybrid search fuses a FAISS vector index (BAAI/bge-base-en-v1.5, 768-dim) with BM25 sparse
-                        retrieval via Reciprocal Rank Fusion, then cross-encoder reranking
-                        (ms-marco-MiniLM-L-6-v2) sharpens the top of the context window — eliminating
-                        hallucinations with grounded, clickable citations.
-                    </p>
-                    <div class="fp-metrics">
-                        <div class="fp-metric"><span class="font-serif">91%</span><small>Answer Relevancy</small></div>
-                        <div class="fp-metric"><span class="font-serif">89%</span><small>Context Precision</small></div>
-                        <div class="fp-metric"><span class="font-serif">88%</span><small>Faithfulness</small></div>
-                        <div class="fp-metric"><span class="font-serif">85%</span><small>Context Recall</small></div>
-                    </div>
-                    <p class="fp-note">Benchmarked end-to-end with RAGAS (LLM-as-judge via Llama 3.3 70B). Dockerized FastAPI backend on HuggingFace Spaces · Next.js + Three.js WebGL frontend on Vercel · LLM inference via Groq.</p>
-                    <div class="tag-row">
-                        <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">FAISS</span><span class="tag">BM25</span><span class="tag">Groq</span><span class="tag">Docker</span><span class="tag">Next.js</span><span class="tag">HuggingFace</span><span class="tag">RAGAS</span>
+
+                    <div class="flagship-grid">
+                        <div class="flagship-info">
+                            <h3 class="flagship-title">Advanced ML Research Assistant</h3>
+                            <p class="flagship-desc">
+                                Production-grade Retrieval-Augmented Generation pipeline built to query ArXiv ML papers with grounded, clickable citations. Fuses <strong>FAISS</strong> dense embeddings and <strong>BM25</strong> sparse search via Reciprocal Rank Fusion (RRF), then sharpens context precision using a <strong>Cross-Encoder reranker</strong> before fast inference via <strong>Groq</strong>.
+                            </p>
+                            <p class="flagship-arch-note">
+                                Deployed as a containerized <strong>FastAPI</strong> service on HuggingFace Spaces paired with a <strong>Next.js</strong> frontend on Vercel.
+                            </p>
+                            <div class="micro-tags">
+                                <span>Python</span><span>FastAPI</span><span>FAISS</span><span>BM25</span><span>RRF</span><span>Cross-Encoder</span><span>Groq</span><span>Docker</span><span>Next.js</span><span>RAGAS</span>
+                            </div>
+                        </div>
+
+                        <div class="flagship-spec">
+                            <div class="spec-block">
+                                <div class="spec-head">RAGAS EVALUATION BENCHMARK</div>
+                                <div class="spec-table">
+                                    <div class="spec-row"><span>Answer Relevancy</span><strong>91%</strong></div>
+                                    <div class="spec-row"><span>Context Precision</span><strong>89%</strong></div>
+                                    <div class="spec-row"><span>Faithfulness</span><strong>88%</strong></div>
+                                    <div class="spec-row"><span>Context Recall</span><strong>85%</strong></div>
+                                </div>
+                            </div>
+                            <div class="spec-block">
+                                <div class="spec-head">RETRIEVAL PIPELINE</div>
+                                <div class="pipeline-flow" aria-label="RAG pipeline stages">
+                                    <span>Query + HyDE</span>
+                                    <i>→</i>
+                                    <span>FAISS + BM25</span>
+                                    <i>→</i>
+                                    <span>RRF Fusion</span>
+                                    <i>→</i>
+                                    <span>Cross-Encoder</span>
+                                    <i>→</i>
+                                    <span>Groq Cited Output</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </article>
 
-                <!-- Project grid -->
-                <div class="project-grid">
-                    <article class="p-card reveal">
-                        <div class="p-top">
-                            <span class="p-index">02</span>
-                            <div class="p-links">
-                                <a href="https://github.com/sujeetkumar22/Pest-Detection-Mist-Fog" target="_blank" rel="noopener" class="src" aria-label="Pest Detection source code">Source ↗</a>
+                <!-- Secondary Project Grid -->
+                <div class="projects-grid">
+                    <article class="project-card project-item" data-category="product data">
+                        <div class="project-card-head">
+                            <span class="project-num">02 · FULL-STACK PLATFORM</span>
+                            <div class="card-links">
+                                <a href="https://eliteinfluencer.in" target="_blank" rel="noopener noreferrer" class="chip-link chip-link-solid">Live Site ↗</a>
                             </div>
                         </div>
-                        <span class="p-cat">Deep Learning · M.Sc. Research</span>
-                        <h3 class="p-title font-serif">Pest Detection &amp; Classification Framework</h3>
-                        <p class="p-desc">Three-tier Mist-Fog-Cloud architecture for real-time pest detection in smart agriculture. Fine-tuned MobileNetV3-Large achieving high accuracy at <strong>23.5ms inference on a Raspberry Pi 4</strong>. Supervised by Dr. Dilip Senapati.</p>
-                        <div class="tag-row"><span class="tag">TensorFlow</span><span class="tag">PyTorch</span><span class="tag">MobileNetV3</span><span class="tag">Edge AI</span></div>
+                        <h3 class="project-title">Elite Influencer — AI Creator Marketplace</h3>
+                        <p class="project-desc">
+                            Architected and launched a production marketplace backed by <strong>Supabase (PostgreSQL)</strong> with relational schemas for creator media kits, lead captures, and brand sponsorships, plus a <strong>Gemini API</strong> pitch &amp; publishing pipeline. Integrated CreatorCalc to recommend data-backed commercial rates.
+                        </p>
+                        <div class="micro-tags">
+                            <span>Next.js</span><span>Supabase</span><span>PostgreSQL</span><span>Gemini API</span><span>Python</span><span>REST APIs</span>
+                        </div>
                     </article>
 
-                    <article class="p-card reveal delay-1">
-                        <div class="p-top">
-                            <span class="p-index">03</span>
-                            <div class="p-links">
-                                <a href="https://laptop-price-predictor-site.onrender.com" target="_blank" rel="noopener" class="live" aria-label="Laptop Price Predictor live demo">Live ↗</a>
-                                <a href="https://github.com/sujeetkumar22/Laptop-Price-Predictor-Site" target="_blank" rel="noopener" class="src" aria-label="Laptop Price Predictor source code">Source ↗</a>
+                    <article class="project-card project-item" data-category="data product">
+                        <div class="project-card-head">
+                            <span class="project-num">03 · QUANTITATIVE PRICING</span>
+                            <div class="card-links">
+                                <a href="https://creatorcalc.netlify.app" target="_blank" rel="noopener noreferrer" class="chip-link chip-link-solid">Live App ↗</a>
+                                <a href="https://github.com/sujeetkumar22/CreatorCalc" target="_blank" rel="noopener noreferrer" class="chip-link">Code ↗</a>
                             </div>
                         </div>
-                        <span class="p-cat">Machine Learning</span>
-                        <h3 class="p-title font-serif">Laptop Price Predictor</h3>
-                        <p class="p-desc">Regression model (XGBoost + Scikit-Learn) estimating market prices from technical specs — <strong>R² of 0.91</strong> on test data. Deployed as a live Streamlit app on Render and HuggingFace Spaces.</p>
-                        <div class="tag-row"><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">Scikit-Learn</span><span class="tag">Streamlit</span></div>
+                        <h3 class="project-title">CreatorCalc — Algorithmic Pricing Dashboard</h3>
+                        <p class="project-desc">
+                            Designed a weighted valuation algorithm modeling CPM, production overhead, and usage-rights multipliers to compute fair sponsorship rates. Built a responsive <strong>PostgreSQL / Supabase</strong>-backed dashboard for real-time lead capture and downloadable valuation quote cards.
+                        </p>
+                        <div class="micro-tags">
+                            <span>Python</span><span>PostgreSQL</span><span>JavaScript</span><span>Quantitative Modeling</span>
+                        </div>
                     </article>
 
-                    <article class="p-card reveal">
-                        <div class="p-top">
-                            <span class="p-index">04</span>
-                            <div class="p-links">
-                                <a href="https://github.com/sujeetkumar22/customer-trends-data-analysis-Project--SQL-Python-PowerBI" target="_blank" rel="noopener" class="src" aria-label="Customer Trends source code">Source ↗</a>
+                    <article class="project-card project-item" data-category="ai">
+                        <div class="project-card-head">
+                            <span class="project-num">04 · M.SC. RESEARCH · EDGE AI</span>
+                            <div class="card-links">
+                                <a href="https://github.com/sujeetkumar22/Pest-Detection-Mist-Fog" target="_blank" rel="noopener noreferrer" class="chip-link">Code &amp; Paper ↗</a>
                             </div>
                         </div>
-                        <span class="p-cat">Data Analytics · BI</span>
-                        <h3 class="p-title font-serif">Customer Trends &amp; Spending Analysis</h3>
-                        <p class="p-desc">End-to-end transactional analysis across <strong>200K+ records</strong> with Pandas &amp; NumPy — spending patterns, segmentation clusters, and product preferences. SQL extraction with Power BI / Tableau dashboards cut reporting turnaround by <strong>~40%</strong>.</p>
-                        <div class="tag-row"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Tableau</span></div>
+                        <h3 class="project-title">Pest Detection &amp; Classification Framework</h3>
+                        <p class="project-desc">
+                            Designed a three-tier Mist-Fog-Cloud deep transfer learning architecture for real-time agricultural pest detection. Fine-tuned class-balanced <strong>MobileNetV3-Large</strong> achieving <strong>95.78% validation accuracy</strong> and <strong>23.5ms</strong> edge inference latency on Raspberry Pi 4 (supervised by Dr. Dilip Senapati).
+                        </p>
+                        <div class="micro-tags">
+                            <span>PyTorch</span><span>TensorFlow</span><span>MobileNetV3-Large</span><span>Raspberry Pi 4</span>
+                        </div>
                     </article>
 
-                    <article class="p-card reveal delay-1">
-                        <div class="p-top">
-                            <span class="p-index">05</span>
-                            <div class="p-links">
-                                <a href="https://eliteinfluencer.in/" target="_blank" rel="noopener" class="live" aria-label="Elite Influencer live site">Live ↗</a>
-                                <a href="https://github.com/sujeetkumar22/Elite-Influencer-Production-Ready" target="_blank" rel="noopener" class="src" aria-label="Elite Influencer source code">Source ↗</a>
+                    <article class="project-card project-item" data-category="ai data">
+                        <div class="project-card-head">
+                            <span class="project-num">05 · PREDICTIVE ML PIPELINE</span>
+                            <div class="card-links">
+                                <a href="https://laptop-price-predictor-site.onrender.com" target="_blank" rel="noopener noreferrer" class="chip-link chip-link-solid">Live App ↗</a>
+                                <a href="https://github.com/sujeetkumar22/Laptop-Price-Predictor-Site" target="_blank" rel="noopener noreferrer" class="chip-link">Code ↗</a>
                             </div>
                         </div>
-                        <span class="p-cat">Full-Stack Product</span>
-                        <h3 class="p-title font-serif">Elite Influencer</h3>
-                        <p class="p-desc">A live creator-economy marketplace connecting influencers with brands — portfolio builder, brand-deal marketplace, and a Gemini-powered AI pitch generator. Next.js 16, Supabase, deployed at eliteinfluencer.in.</p>
-                        <div class="tag-row"><span class="tag">Next.js</span><span class="tag">Supabase</span><span class="tag">PostgreSQL</span><span class="tag">Gemini API</span></div>
+                        <h3 class="project-title">Laptop Price Predictor</h3>
+                        <p class="project-desc">
+                            Engineered and validated an end-to-end supervised regression pipeline (<strong>Scikit-Learn</strong>, <strong>XGBoost</strong>) with custom hardware feature extraction (PPI, storage parsing, CPU/GPU tiers), achieving <strong>R² = 0.91</strong> on held-out test data and deployed live via Streamlit on Render.
+                        </p>
+                        <div class="micro-tags">
+                            <span>Python</span><span>Scikit-Learn</span><span>XGBoost</span><span>Pandas</span><span>Streamlit</span>
+                        </div>
+                    </article>
+
+                    <article class="project-card project-item" data-category="data">
+                        <div class="project-card-head">
+                            <span class="project-num">06 · DATA ANALYTICS &amp; BI</span>
+                            <div class="card-links">
+                                <a href="https://github.com/sujeetkumar22/customer-trends-data-analysis-Project--SQL-Python-PowerBI" target="_blank" rel="noopener noreferrer" class="chip-link">Code &amp; Dashboards ↗</a>
+                            </div>
+                        </div>
+                        <h3 class="project-title">Customer Trends &amp; Spending Analysis</h3>
+                        <p class="project-desc">
+                            Executed end-to-end exploratory data analysis, missing-value imputation, customer segmentation, and <strong>PostgreSQL</strong> querying across retail transactional data to uncover spending drivers and cohort preferences; built interactive <strong>Power BI</strong> and <strong>Tableau</strong> dashboards cutting reporting turnaround by <strong>40%</strong>.
+                        </p>
+                        <div class="micro-tags">
+                            <span>Python</span><span>Pandas</span><span>PostgreSQL</span><span>Power BI</span><span>Tableau</span>
+                        </div>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- ============ SKILLS ============ -->
-        <section id="skills" class="section section-alt">
+        <!-- ============ CAPABILITIES / SKILLS ============ -->
+        <section id="skills" class="section">
             <div class="container">
-                <div class="section-head reveal">
-                    <span class="section-index">04</span>
-                    <h2 class="section-title font-serif">Technical Arsenal</h2>
+                <div class="section-header">
+                    <span class="section-num">03 / CAPABILITIES</span>
+                    <h2 class="section-title">Technical Stack</h2>
+                    <p class="section-note">Core technologies used across production databases, ML pipelines, BI, and GenAI systems.</p>
                 </div>
-                <div class="skills-grid">
-                    <div class="skill-group reveal">
-                        <h3><span class="skill-glyph">⌘</span> Languages &amp; Databases</h3>
-                        <div class="tag-row">
-                            <span class="tag lg">Python</span><span class="tag lg">SQL (Advanced)</span><span class="tag lg">PostgreSQL</span><span class="tag lg">ClickHouse</span><span class="tag lg">SQL Server</span><span class="tag lg">C++</span><span class="tag lg">JavaScript</span>
+
+                <div class="skills-matrix">
+                    <div class="skill-col">
+                        <div class="skill-col-head">
+                            <span class="skill-idx">A</span>
+                            <h3>Databases &amp; Data Engineering</h3>
                         </div>
+                        <ul class="skill-list">
+                            <li>PostgreSQL, ClickHouse &amp; SQL Server</li>
+                            <li>Supabase &amp; Redis Caching</li>
+                            <li>ETL / ELT Pipeline Architecture</li>
+                            <li>Dimensional Modeling (Star / Snowflake)</li>
+                            <li>Query Optimization (<code>EXPLAIN ANALYZE</code>)</li>
+                            <li>Index Tuning &amp; Schema Migrations</li>
+                            <li>Automated Data Validation &amp; Cleansing</li>
+                        </ul>
                     </div>
-                    <div class="skill-group reveal delay-1">
-                        <h3><span class="skill-glyph">✦</span> GenAI &amp; LLM</h3>
-                        <div class="tag-row">
-                            <span class="tag lg">RAG Pipelines</span><span class="tag lg">LLM Orchestration</span><span class="tag lg">FAISS</span><span class="tag lg">Hybrid Search (BM25 + Dense)</span><span class="tag lg">Cross-Encoder Reranking</span><span class="tag lg">RAGAS</span><span class="tag lg">Groq</span><span class="tag lg">HuggingFace</span><span class="tag lg">Sentence Transformers</span><span class="tag lg">Prompt Engineering</span>
+
+                    <div class="skill-col">
+                        <div class="skill-col-head">
+                            <span class="skill-idx">B</span>
+                            <h3>GenAI &amp; LLM Systems</h3>
                         </div>
+                        <ul class="skill-list">
+                            <li>Production RAG Pipelines</li>
+                            <li>Hybrid Search (FAISS + BM25 + RRF)</li>
+                            <li>Cross-Encoder Reranking</li>
+                            <li>RAGAS Benchmark Evaluation</li>
+                            <li>LLM Orchestration (Groq, Gemini API)</li>
+                            <li>Sentence Transformers &amp; HuggingFace</li>
+                            <li>Vector Stores (FAISS, Qdrant) &amp; MCP</li>
+                        </ul>
                     </div>
-                    <div class="skill-group reveal">
-                        <h3><span class="skill-glyph">◉</span> ML &amp; Deep Learning</h3>
-                        <div class="tag-row">
-                            <span class="tag lg">TensorFlow</span><span class="tag lg">PyTorch</span><span class="tag lg">Scikit-Learn</span><span class="tag lg">XGBoost</span><span class="tag lg">Streamlit</span><span class="tag lg">EDA</span><span class="tag lg">Classification</span><span class="tag lg">Regression</span><span class="tag lg">Predictive Modeling</span>
+
+                    <div class="skill-col">
+                        <div class="skill-col-head">
+                            <span class="skill-idx">C</span>
+                            <h3>Machine &amp; Deep Learning</h3>
                         </div>
+                        <ul class="skill-list">
+                            <li>PyTorch &amp; TensorFlow</li>
+                            <li>Scikit-Learn &amp; XGBoost</li>
+                            <li>Transfer Learning (MobileNetV3-Large)</li>
+                            <li>Regression, Classification &amp; Clustering</li>
+                            <li>Feature Engineering &amp; Model Validation</li>
+                            <li>Statistical Inference, Hypothesis &amp; A/B Testing</li>
+                            <li>Exploratory Data Analysis (EDA)</li>
+                        </ul>
                     </div>
-                    <div class="skill-group reveal delay-1">
-                        <h3><span class="skill-glyph">▤</span> Data Engineering &amp; BI</h3>
-                        <div class="tag-row">
-                            <span class="tag lg">ETL / ELT</span><span class="tag lg">Data Warehousing</span><span class="tag lg">Power BI</span><span class="tag lg">Tableau</span><span class="tag lg">Pandas</span><span class="tag lg">NumPy</span><span class="tag lg">Docker</span><span class="tag lg">FastAPI</span><span class="tag lg">Vercel</span>
+
+                    <div class="skill-col">
+                        <div class="skill-col-head">
+                            <span class="skill-idx">D</span>
+                            <h3>Languages, Backend &amp; BI</h3>
                         </div>
+                        <ul class="skill-list">
+                            <li>Python (Pandas, NumPy) &amp; C++</li>
+                            <li>Advanced SQL (CTEs, Window Functions)</li>
+                            <li>JavaScript &amp; TypeScript</li>
+                            <li>FastAPI, Next.js &amp; REST APIs</li>
+                            <li>Docker, Git / GitHub &amp; Vercel</li>
+                            <li>Power BI (DAX) &amp; Tableau Desktop</li>
+                            <li>Advanced Excel (Pivot Tables, XLOOKUP, VBA)</li>
+                        </ul>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ============ EDUCATION ============ -->
-        <section id="education" class="section">
+        <!-- ============ EDUCATION & CERTIFICATIONS ============ -->
+        <section id="education" class="section section-tinted">
             <div class="container">
-                <div class="section-head reveal">
-                    <span class="section-index">05</span>
-                    <h2 class="section-title font-serif">Education</h2>
+                <div class="section-header">
+                    <span class="section-num">04 / EDUCATION &amp; CREDENTIALS</span>
+                    <h2 class="section-title">Academic Foundation</h2>
                 </div>
+
                 <div class="edu-grid">
-                    <div class="edu-card reveal">
-                        <span class="edu-date">2024 — 2026 <em>(expected)</em></span>
-                        <h3 class="font-serif">M.Sc. Computer Science</h3>
-                        <p class="edu-school">Department of Computer Science, University of Delhi</p>
-                        <p class="edu-detail">Coursework: Machine Learning, Deep Learning, Artificial Intelligence, Cloud Computing.</p>
-                        <p class="edu-detail highlight">Major project: Mist-Fog-Assisted Real-Time Pest Detection &amp; Classification using Deep Transfer Learning (MobileNetV3-Large) — supervised by Dr. Dilip Senapati.</p>
-                    </div>
-                    <div class="edu-card reveal delay-1">
-                        <span class="edu-date">2021 — 2024</span>
-                        <h3 class="font-serif">B.Sc. Physical Science with Computer Science</h3>
-                        <p class="edu-school">Acharya Narendra Dev College, University of Delhi</p>
-                        <p class="edu-detail">Coursework: Data Structures &amp; Algorithms, DBMS, Operating Systems, Computer Networks.</p>
-                    </div>
+                    <article class="edu-card">
+                        <div class="edu-meta">
+                            <span>2024 — 2026</span>
+                            <span class="pill pill-live">Completed</span>
+                        </div>
+                        <h3>Master of Science (M.Sc.) in Computer Science</h3>
+                        <p class="edu-inst">Department of Computer Science, University of Delhi · New Delhi, India</p>
+                        <p class="edu-body"><strong>Coursework:</strong> Machine Learning, Deep Learning, Artificial Intelligence, Cloud Computing.</p>
+                        <p class="edu-thesis"><strong>Major Research Project:</strong> Mist-Fog-Assisted Real-Time Pest Detection &amp; Classification Framework using Deep Transfer Learning (MobileNetV3-Large) — supervised by Dr. Dilip Senapati.</p>
+                    </article>
+
+                    <article class="edu-card">
+                        <div class="edu-meta">
+                            <span>2021 — 2024</span>
+                            <span class="pill">Completed</span>
+                        </div>
+                        <h3>Bachelor of Science (B.Sc.) in Physical Science with Computer Science</h3>
+                        <p class="edu-inst">Acharya Narendra Dev College, University of Delhi · New Delhi, India</p>
+                        <p class="edu-body"><strong>Coursework:</strong> Data Structures &amp; Algorithms, Database Management Systems (DBMS), Operating Systems, Computer Networks.</p>
+                    </article>
                 </div>
 
-                <!-- Certifications -->
-                <div class="cert-head reveal">
-                    <h3 class="font-serif">Certifications</h3>
-                </div>
-                <div class="cert-grid">
-                    <a href="https://pwskills.com/learn/certificate/b3a3e4bc-da70-4f06-b4b7-a2f7f882685c/" target="_blank" rel="noopener" class="cert-card reveal">
-                        <span class="cert-org">PW Skills &amp; Microsoft</span>
-                        <span class="cert-name">Data Analytics Course</span>
-                        <span class="cert-arrow">↗</span>
-                    </a>
-                    <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_4HkvPMH5Sx8bjtQkb_1745670087187_completion_certificate.pdf" target="_blank" rel="noopener" class="cert-card reveal delay-1">
-                        <span class="cert-org">Deloitte Australia</span>
-                        <span class="cert-name">Data Analytics Job Simulation</span>
-                        <span class="cert-arrow">↗</span>
-                    </a>
-                    <a href="https://www.linkedin.com/learning/certificates/18abcf0c76120aef3cb434c7eb0279d63661225a77f94633491c895f89eab71d" target="_blank" rel="noopener" class="cert-card reveal delay-2">
-                        <span class="cert-org">LinkedIn Learning</span>
-                        <span class="cert-name">Career Skills in Data Analytics</span>
-                        <span class="cert-arrow">↗</span>
-                    </a>
-                    <a href="https://www.credly.com/badges/c502833a-92f9-4cef-962d-d333ab6df3fa/linked_in_profile" target="_blank" rel="noopener" class="cert-card reveal delay-3">
-                        <span class="cert-org">Google</span>
-                        <span class="cert-name">Prompt Design in Vertex AI</span>
-                        <span class="cert-arrow">↗</span>
-                    </a>
+                <div class="certs-wrap">
+                    <div class="certs-header">
+                        <h3>Verified Certifications</h3>
+                        <span>Direct credential links</span>
+                    </div>
+                    <div class="cert-table">
+                        <a href="https://pwskills.com/learn/certificate/b3a3e4bc-da70-4f06-b4b7-a2f7f882685c/" target="_blank" rel="noopener noreferrer" class="cert-row">
+                            <span class="cert-title">Data Analytics Course</span>
+                            <span class="cert-issuer">PW Skills &amp; Microsoft</span>
+                            <span class="cert-action">Verify ↗</span>
+                        </a>
+                        <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_4HkvPMH5Sx8bjtQkb_1745670087187_completion_certificate.pdf" target="_blank" rel="noopener noreferrer" class="cert-row">
+                            <span class="cert-title">Data Analytics Job Simulation</span>
+                            <span class="cert-issuer">Deloitte Australia</span>
+                            <span class="cert-action">Verify ↗</span>
+                        </a>
+                        <a href="https://www.credly.com/badges/c502833a-92f9-4cef-962d-d333ab6df3fa/linked_in_profile" target="_blank" rel="noopener noreferrer" class="cert-row">
+                            <span class="cert-title">Prompt Design in Vertex AI</span>
+                            <span class="cert-issuer">Google Cloud</span>
+                            <span class="cert-action">Verify ↗</span>
+                        </a>
+                        <a href="https://www.linkedin.com/learning/certificates/18abcf0c76120aef3cb434c7eb0279d63661225a77f94633491c895f89eab71d" target="_blank" rel="noopener noreferrer" class="cert-row">
+                            <span class="cert-title">Career Skills in Data Analytics</span>
+                            <span class="cert-issuer">LinkedIn Learning</span>
+                            <span class="cert-action">Verify ↗</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -469,20 +578,25 @@
         <!-- ============ CONTACT ============ -->
         <section id="contact" class="section contact-section">
             <div class="container">
-                <div class="contact-inner reveal">
-                    <p class="eyebrow"><span class="eyebrow-dash"></span>GET IN TOUCH</p>
-                    <h2 class="contact-title font-serif">Let's build something <em class="grad-text">intelligent</em> together.</h2>
-                    <p class="contact-sub">Open to full-time roles, internships, and collaborations in data engineering, ML, and GenAI.</p>
-                    <div class="contact-cta">
-                        <a href="mailto:sujeetk.work@gmail.com" class="btn btn-solid btn-lg">sujeetk.work@gmail.com <span class="btn-arrow">→</span></a>
-                        <a href="https://www.linkedin.com/in/sujeet-kumar-3979841b8/" target="_blank" rel="noopener" class="btn btn-ghost btn-lg">Connect on LinkedIn</a>
+                <div class="contact-panel">
+                    <div class="contact-copy">
+                        <span class="section-num">05 / CONTACT</span>
+                        <h2 class="contact-title">Available immediately for full-time engineering &amp; analytics roles.</h2>
+                        <p class="contact-sub">
+                            Open to Database Engineer, Data Engineer, ML / GenAI Engineer, and Data Scientist / Analyst roles across India and remote teams.
+                        </p>
                     </div>
-                    <div class="contact-socials">
-                        <a href="https://github.com/sujeetkumar22" target="_blank" rel="noopener">GitHub</a>
-                        <span class="meta-sep"></span>
-                        <a href="https://www.linkedin.com/in/sujeet-kumar-3979841b8/" target="_blank" rel="noopener">LinkedIn</a>
-                        <span class="meta-sep"></span>
-                        <a href="Sujeet_Kumar_Resume.pdf" target="_blank">Résumé</a>
+                    <div class="contact-actions">
+                        <a href="mailto:sujeetk.work@gmail.com" class="btn btn-primary btn-lg">Email sujeetk.work@gmail.com →</a>
+                        <div class="contact-secondary-row">
+                            <button type="button" class="btn btn-outline copy-email-btn" data-email="sujeetk.work@gmail.com">
+                                <span class="copy-email-text">Copy email address</span>
+                                <span class="copy-badge" aria-live="polite">Copy</span>
+                            </button>
+                            <a href="https://www.linkedin.com/in/sujeet-kumar-3979841b8/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn ↗</a>
+                            <a href="https://github.com/sujeetkumar22" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub ↗</a>
+                            <a href="Sujeet_Kumar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Résumé PDF ↗</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -490,61 +604,72 @@
     </main>
 
     <!-- ============ FOOTER ============ -->
-    <footer class="footer">
+    <footer class="site-footer">
         <div class="container footer-inner">
-            <p class="footer-name font-serif">Sujeet Kumar</p>
-            <p class="footer-note">© 2026 · Designed &amp; engineered in New Delhi</p>
-            <button class="to-top" aria-label="Back to top">↑ Top</button>
+            <div class="footer-left">
+                <strong>Sujeet Kumar</strong>
+                <span>·</span>
+                <span>New Delhi / Gurgaon, India</span>
+            </div>
+            <div class="footer-right">
+                <a href="https://github.com/sujeetkumar22" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/sujeet-kumar-3979841b8/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="mailto:sujeetk.work@gmail.com">Email</a>
+                <button type="button" id="to-top" class="to-top-btn" aria-label="Scroll to top">Top ↑</button>
+            </div>
         </div>
     </footer>
 
-    <!-- ============ AI CHAT WIDGET ============ -->
-    <button id="ai-chat-toggle" class="ai-chat-toggle" title="Ask AI about Sujeet" aria-label="Open AI assistant chat">
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7L12 3z"/>
-            <path d="M19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14z"/>
-        </svg>
-        <span class="chat-toggle-ring" aria-hidden="true"></span>
+    <!-- ============ COMMAND PALETTE (⌘K) ============ -->
+    <div id="cmd-modal" class="cmd-backdrop" hidden>
+        <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Quick command index">
+            <div class="cmd-input-row">
+                <span class="cmd-prompt" aria-hidden="true">/</span>
+                <input type="text" id="cmd-input" class="cmd-input" placeholder="Jump to section, toggle theme, open links, or ask AI..." autocomplete="off">
+                <kbd class="cmd-esc">ESC</kbd>
+            </div>
+            <div id="cmd-results" class="cmd-results" role="listbox"></div>
+        </div>
+    </div>
+
+    <!-- ============ AI ASSISTANT DRAWER ============ -->
+    <button type="button" id="ai-chat-toggle" class="ai-trigger" aria-label="Open AI resume assistant" aria-expanded="false">
+        <span class="ai-trigger-dot" aria-hidden="true"></span>
+        <span class="ai-label-desktop">Ask AI about Sujeet</span>
+        <span class="ai-label-mobile">Ask AI</span>
     </button>
 
-    <div id="ai-chat-window" class="ai-chat-window" role="dialog" aria-label="AI assistant chat">
-        <div class="ai-chat-header">
-            <div class="ai-chat-header-left">
-                <div class="ai-avatar">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7L12 3z"/>
-                    </svg>
-                    <span class="ai-avatar-status"></span>
-                </div>
+    <aside id="ai-chat-window" class="ai-drawer" role="dialog" aria-label="Sujeet's AI Resume Assistant" hidden>
+        <div class="ai-drawer-header">
+            <div class="ai-drawer-title">
+                <span class="ai-trigger-dot" aria-hidden="true"></span>
                 <div>
-                    <h4>Sujeet's AI</h4>
-                    <span class="ai-status-text">Online · Ask me anything</span>
+                    <h4>Resume Assistant</h4>
+                    <span class="ai-sub">Grounded in Sujeet's verified profile</span>
                 </div>
             </div>
-            <button id="ai-chat-close" class="ai-chat-close" aria-label="Close chat">✕</button>
+            <button type="button" id="ai-chat-close" class="icon-btn" aria-label="Close assistant">✕</button>
         </div>
 
-        <div id="ai-chat-messages" class="ai-chat-messages">
-            <div class="ai-message ai-welcome">
+        <div id="ai-chat-messages" class="ai-messages">
+            <div class="ai-message">
                 <div class="ai-msg-bubble">
-                    <p>Hey there 👋 I'm Sujeet's AI assistant. Ask me about his RAG pipeline, databases, ML projects, experience — anything.</p>
+                    <p>Ask me about Sujeet's work at Teleforce (50M+ PostgreSQL &amp; ClickHouse records), his RAG pipeline, ML research, skills, or availability.</p>
                 </div>
             </div>
             <div class="ai-suggestions">
-                <button class="ai-suggestion-chip" data-q="Tell me about Sujeet's RAG project">✦ RAG Pipeline</button>
-                <button class="ai-suggestion-chip" data-q="What are Sujeet's key skills?">⌘ Skills</button>
-                <button class="ai-suggestion-chip" data-q="Tell me about Sujeet's work experience">◉ Experience</button>
-                <button class="ai-suggestion-chip" data-q="How can I contact Sujeet?">✉ Contact</button>
+                <button type="button" class="ai-suggestion-chip" data-q="Tell me about Sujeet's experience at Teleforce">Teleforce Experience</button>
+                <button type="button" class="ai-suggestion-chip" data-q="Tell me about Sujeet's RAG pipeline project">RAG Pipeline</button>
+                <button type="button" class="ai-suggestion-chip" data-q="What are Sujeet's technical skills?">Technical Stack</button>
+                <button type="button" class="ai-suggestion-chip" data-q="How can I contact Sujeet?">Contact &amp; Availability</button>
             </div>
         </div>
 
-        <div class="ai-chat-input-area">
-            <input type="text" id="ai-chat-input" class="ai-chat-input" placeholder="Ask about skills, projects, experience…" autocomplete="off" aria-label="Chat message">
-            <button id="ai-chat-send" class="ai-chat-send" aria-label="Send message">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-            </button>
-        </div>
-    </div>
+        <form id="ai-chat-form" class="ai-input-row">
+            <input type="text" id="ai-chat-input" class="ai-input" placeholder="Ask about experience, projects, or stack…" autocomplete="off" aria-label="Ask a question about Sujeet">
+            <button type="submit" id="ai-chat-send" class="btn btn-primary btn-sm">Send</button>
+        </form>
+    </aside>
 
     <script src="script.js"></script>
 </body>
